@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anualidades - Ingeniería Económica</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #334155; margin: 0; padding: 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .btn-volver { display: inline-block; background: #64748b; color: white; text-decoration: none; padding: 10px 15px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px; }
+    .btn-volver:hover { background: #475569; }
+    h1, h2, h3 { color: #0f766e; }
+    .teoria-box { background: #f1f5f9; padding: 20px; border-radius: 8px; margin-bottom: 30px; border-left: 4px solid #0f766e; }
+    .formula { font-family: monospace; font-size: 1.1em; text-align: center; background: white; padding: 10px; border-radius: 6px; margin: 15px 0; border: 1px solid #cbd5e1; }
+    .variables { margin-top: 10px; font-size: 0.95em; }
+    .variables li { margin-bottom: 5px; }
+    .ejercicio-container { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 25px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: #334155; font-size: 14px; }
+    .form-group input { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    .btn-calcular { background: #0f766e; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; }
+    .btn-calcular:hover { background: #115e59; }
+    .resultado-box { margin-top: 15px; padding: 12px; background: #ccfbf1; border-left: 4px solid #0f766e; border-radius: 4px; color: #134e4a; font-size: 14px; display: none; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="btn-volver">← Volver al Menú Principal</a>
+
+  <h1>8. Anualidades</h1>
+
+  <div class="teoria-box">
+    <h2>Concepto</h2>
+    <p>Una anualidad es una sucesión de pagos generalmente iguales que se realizan a intervalos de tiempo iguales y con interés compuesto. Los pagos se denominan rentas (R).</p>
+    
+    <h3>Fórmulas Generales</h3>
+    <p><strong>Valor Presente (Ordinaria):</strong> C = R [1 - (1+i)^-n] / i</p>
+    <p><strong>Monto (Ordinaria):</strong> M = R [(1+i)^n - 1] / i</p>
+    <p>Para las anticipadas, el resultado se multiplica por (1+i).</p>
+    
+    <h3>Explicación de variables:</h3>
+    <ul class="variables">
+      <li><strong>R:</strong> Renta o pago periódico.</li>
+      <li><strong>i:</strong> Tasa de interés por periodo.</li>
+      <li><strong>n:</strong> Número de pagos o periodos.</li>
+      <li><strong>C:</strong> Valor Presente (Capital).</li>
+      <li><strong>M:</strong> Monto (Valor Futuro).</li>
+    </ul>
+  </div>
+
+  <h2>Ejercicios Interactivos</h2>
+
+  <!-- 1. CIERTA -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 1: Anualidad Cierta (Valor Presente)</h3>
+    <p>Se compra un auto a 12 meses con pagos de $300 mensuales al 2% mensual. ¿Cuál es el valor de contado?</p>
+    <div class="form-group"><label>Renta R ($):</label><input id="a1_r" type="number" value="300" /></div>
+    <div class="form-group"><label>Tasa i (ej. 0.02):</label><input id="a1_i" type="number" value="0.02" step="0.01" /></div>
+    <div class="form-group"><label>Periodos n:</label><input id="a1_n" type="number" value="12" /></div>
+    <button class="btn-calcular" onclick="calcA1()">Calcular</button>
+    <div class="resultado-box" id="resA1"></div>
+  </div>
+
+  <!-- 2. EVENTUAL -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 2: Anualidad Eventual (Monto)</h3>
+    <p>Una pensión de $500 mensuales se deposita al 1.5% mensual. ¿Cuánto se acumula en 24 meses?</p>
+    <div class="form-group"><label>Renta R ($):</label><input id="a2_r" type="number" value="500" /></div>
+    <div class="form-group"><label>Tasa i (ej. 0.015):</label><input id="a2_i" type="number" value="0.015" step="0.001" /></div>
+    <div class="form-group"><label>Periodos n:</label><input id="a2_n" type="number" value="24" /></div>
+    <button class="btn-calcular" onclick="calcA2()">Calcular</button>
+    <div class="resultado-box" id="resA2"></div>
+  </div>
+
+  <!-- 3. ANTICIPADA -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 3: Anualidad Anticipada (Valor Presente)</h3>
+    <p>Se pagan 10 rentas de $1,000 al inicio de cada mes, con una tasa del 3% mensual. ¿Cuál es el valor presente?</p>
+    <div class="form-group"><label>Renta R ($):</label><input id="a3_r" type="number" value="1000" /></div>
+    <div class="form-group"><label>Tasa i (ej. 0.03):</label><input id="a3_i" type="number" value="0.03" step="0.01" /></div>
+    <div class="form-group"><label>Periodos n:</label><input id="a3_n" type="number" value="10" /></div>
+    <button class="btn-calcular" onclick="calcA3()">Calcular</button>
+    <div class="resultado-box" id="resA3"></div>
+  </div>
+
+  <!-- 4. VENCIDA -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 4: Anualidad Vencida (Valor Presente)</h3>
+    <p>Se reciben 5 pagos de $2,000 al final de cada año al 10% anual. ¿Cuál es el valor presente?</p>
+    <div class="form-group"><label>Renta R ($):</label><input id="a4_r" type="number" value="2000" /></div>
+    <div class="form-group"><label>Tasa i (ej. 0.10):</label><input id="a4_i" type="number" value="0.10" step="0.01" /></div>
+    <div class="form-group"><label>Periodos n:</label><input id="a4_n" type="number" value="5" /></div>
+    <button class="btn-calcular" onclick="calcA4()">Calcular</button>
+    <div class="resultado-box" id="resA4"></div>
+  </div>
+
+  <!-- 5. INMEDIATA -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 5: Anualidad Inmediata (Monto)</h3>
+    <p>Se depositan $1,500 al final de cada trimestre al 2% trimestral. ¿Cuánto se acumula en 8 trimestres?</p>
+    <div class="form-group"><label>Renta R ($):</label><input id="a5_r" type="number" value="1500" /></div>
+    <div class="form-group"><label>Tasa i (ej. 0.02):</label><input id="a5_i" type="number" value="0.02" step="0.01" /></div>
+    <div class="form-group"><label>Periodos n:</label><input id="a5_n" type="number" value="8" /></div>
+    <button class="btn-calcular" onclick="calcA5()">Calcular</button>
+    <div class="resultado-box" id="resA5"></div>
+  </div>
+
+  <!-- 6. DIFERIDA -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 6: Anualidad Diferida (Valor Presente)</h3>
+    <p>Se pagan 6 cuotas de $800 al 2.5% mensual, pero el primer pago se hace 3 meses después de la compra. ¿Cuál es el valor de contado hoy?</p>
+    <div class="form-group"><label>Renta R ($):</label><input id="a6_r" type="number" value="800" /></div>
+    <div class="form-group"><label>Tasa i (ej. 0.025):</label><input id="a6_i" type="number" value="0.025" step="0.001" /></div>
+    <div class="form-group"><label>Periodos n (pagos):</label><input id="a6_n" type="number" value="6" /></div>
+    <div class="form-group"><label>Diferimiento (meses):</label><input id="a6_dif" type="number" value="3" /></div>
+    <button class="btn-calcular" onclick="calcA6()">Calcular</button>
+    <div class="resultado-box" id="resA6"></div>
+  </div>
+
+  <!-- 7. SIMPLE -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 7: Anualidad Simple (Valor Presente)</h3>
+    <p>Pagos de $1,000 semestrales durante 4 semestres al 12% anual capitalizable semestralmente. ¿Cuál es el valor presente?</p>
+    <div class="form-group"><label>Renta R ($):</label><input id="a7_r" type="number" value="1000" /></div>
+    <div class="form-group"><label>Tasa nominal i (ej. 0.12):</label><input id="a7_i" type="number" value="0.12" step="0.01" /></div>
+    <div class="form-group"><label>Capitalización p (Semestral=2):</label><input id="a7_p" type="number" value="2" /></div>
+    <div class="form-group"><label>Periodos n (años):</label><input id="a7_n" type="number" value="2" /></div>
+    <button class="btn-calcular" onclick="calcA7()">Calcular</button>
+    <div class="resultado-box" id="resA7"></div>
+  </div>
+
+  <!-- 8. GENERAL -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 8: Anualidad General (Valor Presente)</h3>
+    <p>Pagos mensuales de $500 durante 1 año, con una tasa del 12% anual capitalizable trimestralmente. (Se requiere convertir la tasa).</p>
+    <div class="form-group"><label>Renta R ($):</label><input id="a8_r" type="number" value="500" /></div>
+    <div class="form-group"><label>Tasa nominal i (ej. 0.12):</label><input id="a8_i" type="number" value="0.12" step="0.01" /></div>
+    <div class="form-group"><label>Capitalización p (Trimestral=4):</label><input id="a8_p" type="number" value="4" /></div>
+    <div class="form-group"><label>Periodos n (meses):</label><input id="a8_n" type="number" value="12" /></div>
+    <button class="btn-calcular" onclick="calcA8()">Calcular</button>
+    <div class="resultado-box" id="resA8"></div>
+  </div>
+
+  <!-- 9. PERPETUA -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 9: Anualidad Perpetua (Valor Presente)</h3>
+    <p>Se reciben $1,200 anuales de una beca a perpetuidad. Si la tasa de interés es del 8% anual, ¿cuánto capital se necesitó donar?</p>
+    <div class="form-group"><label>Renta R ($):</label><input id="a9_r" type="number" value="1200" /></div>
+    <div class="form-group"><label>Tasa i (ej. 0.08):</label><input id="a9_i" type="number" value="0.08" step="0.01" /></div>
+    <button class="btn-calcular" onclick="calcA9()">Calcular</button>
+    <div class="resultado-box" id="resA9"></div>
+  </div>
+
+</div>
+
+<script>
+  function calcA1() { let r = parseFloat(document.getElementById('a1_r').value); let i = parseFloat(document.getElementById('a1_i').value); let n = parseFloat(document.getElementById('a1_n').value); let c = r * ((1 - Math.pow(1 + i, -n)) / i); document.getElementById('resA1').style.display = 'block'; document.getElementById('resA1').innerHTML = `<strong>Valor de contado:</strong> $${c.toFixed(2)}`; }
+  function calcA2() { let r = parseFloat(document.getElementById('a2_r').value); let i = parseFloat(document.getElementById('a2_i').value); let n = parseFloat(document.getElementById('a2_n').value); let m = r * ((Math.pow(1 + i, n) - 1) / i); document.getElementById('resA2').style.display = 'block'; document.getElementById('resA2').innerHTML = `<strong>Monto acumulado:</strong> $${m.toFixed(2)}`; }
+  function calcA3() { let r = parseFloat(document.getElementById('a3_r').value); let i = parseFloat(document.getElementById('a3_i').value); let n = parseFloat(document.getElementById('a3_n').value); let c = r * ((1 - Math.pow(1 + i, -n)) / i) * (1 + i); document.getElementById('resA3').style.display = 'block'; document.getElementById('resA3').innerHTML = `<strong>Valor presente:</strong> $${c.toFixed(2)}`; }
+  function calcA4() { let r = parseFloat(document.getElementById('a4_r').value); let i = parseFloat(document.getElementById('a4_i').value); let n = parseFloat(document.getElementById('a4_n').value); let c = r * ((1 - Math.pow(1 + i, -n)) / i); document.getElementById('resA4').style.display = 'block'; document.getElementById('resA4').innerHTML = `<strong>Valor presente:</strong> $${c.toFixed(2)}`; }
+  function calcA5() { let r = parseFloat(document.getElementById('a5_r').value); let i = parseFloat(document.getElementById('a5_i').value); let n = parseFloat(document.getElementById('a5_n').value); let m = r * ((Math.pow(1 + i, n) - 1) / i); document.getElementById('resA5').style.display = 'block'; document.getElementById('resA5').innerHTML = `<strong>Monto acumulado:</strong> $${m.toFixed(2)}`; }
+  function calcA6() { let r = parseFloat(document.getElementById('a6_r').value); let i = parseFloat(document.getElementById('a6_i').value); let n = parseFloat(document.getElementById('a6_n').value); let dif = parseFloat(document.getElementById('a6_dif').value); let c_ordinaria = r * ((1 - Math.pow(1 + i, -n)) / i); let c_diferida = c_ordinaria / Math.pow(1 + i, dif); document.getElementById('resA6').style.display = 'block'; document.getElementById('resA6').innerHTML = `<strong>Valor de contado hoy:</strong> $${c_diferida.toFixed(2)}`; }
+  function calcA7() { let r = parseFloat(document.getElementById('a7_r').value); let i = parseFloat(document.getElementById('a7_i').value); let p = parseFloat(document.getElementById('a7_p').value); let n = parseFloat(document.getElementById('a7_n').value); let tasa_periodo = i / p; let np = n * p; let c = r * ((1 - Math.pow(1 + tasa_periodo, -np)) / tasa_periodo); document.getElementById('resA7').style.display = 'block'; document.getElementById('resA7').innerHTML = `<strong>Valor presente:</strong> $${c.toFixed(2)}`; }
+  function calcA8() { let r = parseFloat(document.getElementById('a8_r').value); let i = parseFloat(document.getElementById('a8_i').value); let p = parseFloat(document.getElementById('a8_p').value); let n = parseFloat(document.getElementById('a8_n').value); let tasa_trimestral = i / p; let tasa_mensual = Math.pow(1 + tasa_trimestral, 1/3) - 1; let c = r * ((1 - Math.pow(1 + tasa_mensual, -n)) / tasa_mensual); document.getElementById('resA8').style.display = 'block'; document.getElementById('resA8').innerHTML = `<strong>Valor presente:</strong> $${c.toFixed(2)}`; }
+  function calcA9() { let r = parseFloat(document.getElementById('a9_r').value); let i = parseFloat(document.getElementById('a9_i').value); let c = r / i; document.getElementById('resA9').style.display = 'block'; document.getElementById('resA9').innerHTML = `<strong>Capital donado:</strong> $${c.toFixed(2)}`; }
+</script>
+
+</body>
+</html>
