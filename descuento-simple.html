@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Descuento Simple - Ingeniería Económica</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #334155; margin: 0; padding: 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .btn-volver { display: inline-block; background: #64748b; color: white; text-decoration: none; padding: 10px 15px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px; }
+    .btn-volver:hover { background: #475569; }
+    h1, h2, h3 { color: #0f766e; }
+    .teoria-box { background: #f1f5f9; padding: 20px; border-radius: 8px; margin-bottom: 30px; border-left: 4px solid #0f766e; }
+    .formula { font-family: monospace; font-size: 1.2em; text-align: center; background: white; padding: 10px; border-radius: 6px; margin: 15px 0; border: 1px solid #cbd5e1; }
+    .variables { margin-top: 10px; font-size: 0.95em; }
+    .variables li { margin-bottom: 5px; }
+    .ejercicio-container { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 25px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: #334155; font-size: 14px; }
+    .form-group input { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    .btn-calcular { background: #0f766e; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; }
+    .btn-calcular:hover { background: #115e59; }
+    .resultado-box { margin-top: 15px; padding: 12px; background: #ccfbf1; border-left: 4px solid #0f766e; border-radius: 4px; color: #134e4a; font-size: 14px; display: none; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="btn-volver">← Volver al Menú Principal</a>
+
+  <h1>2. Descuento Simple</h1>
+
+  <div class="teoria-box">
+    <h2>Concepto</h2>
+    <p>El descuento simple es una operación financiera que consiste en cobrar los intereses (o descuentos) por anticipado. Es el costo de recibir antes el dinero prometido por un documento (como un pagaré o una letra de cambio).</p>
+    <p><strong>Descuento Comercial:</strong> Se calcula sobre el valor nominal (el valor que dice el documento).</p>
+    <p><strong>Descuento Racional:</strong> Se calcula sobre el valor efectivo o líquido que recibe la persona.</p>
+    
+    <h2>Fórmulas Generales (Descuento Comercial)</h2>
+    <div class="formula">D = M × d × n</div>
+    <div class="formula">P = M - D</div>
+    <p><em>Donde P es el valor líquido que recibe el cliente (P = M - D).</em></p>
+    
+    <h3>Explicación de las variables:</h3>
+    <ul class="variables">
+      <li><strong>D:</strong> Descuento aplicado (dinero que se resta).</li>
+      <li><strong>M:</strong> Valor Nominal o Monto (valor del documento al vencimiento).</li>
+      <li><strong>d:</strong> Tasa de descuento (expresada en decimal).</li>
+      <li><strong>n:</strong> Tiempo o plazo (antes del vencimiento).</li>
+      <li><strong>P:</strong> Valor efectivo o líquido (lo que realmente recibe el cliente).</li>
+    </ul>
+  </div>
+
+  <h2>Ejercicios Interactivos</h2>
+
+  <!-- EJERCICIO 1 (Basado en el PDF) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 1: Descuento Comercial (Del PDF)</h3>
+    <p>Un pagaré de $1.100 se descuenta 1 año antes de su vencimiento a una tasa del 10% anual. Calcular el descuento y el valor efectivo.</p>
+    <div class="form-group"><label>Valor Nominal M ($):</label><input id="d1_m" type="number" value="1100" /></div>
+    <div class="form-group"><label>Tasa de descuento d (ej. 0.10):</label><input id="d1_d" type="number" value="0.10" step="0.01" /></div>
+    <div class="form-group"><label>Tiempo n (años):</label><input id="d1_n" type="number" value="1" /></div>
+    <button class="btn-calcular" onclick="calcularD1()">Calcular</button>
+    <div class="resultado-box" id="d1_res"></div>
+  </div>
+
+  <!-- EJERCICIO 2 (Inventado) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 2: Descuento de una Letra de Cambio (Inventado)</h3>
+    <p>Una empresa tiene una letra de cambio por $5.000 que vence en 6 meses. El banco le aplica una tasa de descuento del 12% anual. ¿Cuánto dinero recibe la empresa hoy?</p>
+    <div class="form-group"><label>Valor Nominal M ($):</label><input id="d2_m" type="number" value="5000" /></div>
+    <div class="form-group"><label>Tasa de descuento d (ej. 0.12):</label><input id="d2_d" type="number" value="0.12" step="0.01" /></div>
+    <div class="form-group"><label>Tiempo n (meses):</label><input id="d2_n" type="number" value="6" /></div>
+    <button class="btn-calcular" onclick="calcularD2()">Calcular</button>
+    <div class="resultado-box" id="d2_res"></div>
+  </div>
+
+</div>
+
+<script>
+  function calcularD1() {
+    let m = parseFloat(document.getElementById('d1_m').value);
+    let d = parseFloat(document.getElementById('d1_d').value);
+    let n = parseFloat(document.getElementById('d1_n').value);
+    
+    let descuento = m * d * n;
+    let valor_efectivo = m - descuento;
+    
+    document.getElementById('d1_res').style.display = 'block';
+    document.getElementById('d1_res').innerHTML = `<strong>Descuento (D):</strong> $${descuento.toFixed(2)} <br> <strong>Valor Efectivo (P):</strong> $${valor_efectivo.toFixed(2)}`;
+  }
+
+  function calcularD2() {
+    let m = parseFloat(document.getElementById('d2_m').value);
+    let d = parseFloat(document.getElementById('d2_d').value);
+    let n_meses = parseFloat(document.getElementById('d2_n').value);
+    
+    // Convertir meses a años para que coincida con la tasa anual
+    let n_anos = n_meses / 12; 
+    
+    let descuento = m * d * n_anos;
+    let valor_efectivo = m - descuento;
+    
+    document.getElementById('d2_res').style.display = 'block';
+    document.getElementById('d2_res').innerHTML = `<strong>Descuento Aplicado:</strong> $${descuento.toFixed(2)} <br> <strong>La empresa recibe hoy:</strong> $${valor_efectivo.toFixed(2)}`;
+  }
+</script>
+
+</body>
+</html>
