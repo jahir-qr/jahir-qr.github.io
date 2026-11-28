@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasas Equivalentes - Ingeniería Económica</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #334155; margin: 0; padding: 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .btn-volver { display: inline-block; background: #64748b; color: white; text-decoration: none; padding: 10px 15px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px; }
+    .btn-volver:hover { background: #475569; }
+    h1, h2, h3 { color: #0f766e; }
+    .teoria-box { background: #f1f5f9; padding: 20px; border-radius: 8px; margin-bottom: 30px; border-left: 4px solid #0f766e; }
+    .formula { font-family: monospace; font-size: 1.2em; text-align: center; background: white; padding: 10px; border-radius: 6px; margin: 15px 0; border: 1px solid #cbd5e1; }
+    .variables { margin-top: 10px; font-size: 0.95em; }
+    .variables li { margin-bottom: 5px; }
+    .ejercicio-container { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 25px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: #334155; font-size: 14px; }
+    .form-group input { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    .btn-calcular { background: #0f766e; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; }
+    .btn-calcular:hover { background: #115e59; }
+    .resultado-box { margin-top: 15px; padding: 12px; background: #ccfbf1; border-left: 4px solid #0f766e; border-radius: 4px; color: #134e4a; font-size: 14px; display: none; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="btn-volver">← Volver al Menú Principal</a>
+
+  <h1>7. Tasas Equivalentes, Efectiva y Nominal</h1>
+
+  <div class="teoria-box">
+    <h2>Concepto</h2>
+    <p>Dos tasas de interés son equivalentes si con diferentes periodos de capitalización producen el mismo interés en el mismo plazo. La <strong>Tasa Nominal</strong> es la tasa de referencia (generalmente anual). La <strong>Tasa Efectiva</strong> es la que realmente actúa sobre el capital.</p>
+    <h2>Fórmula de Tasa Efectiva</h2>
+    <div class="formula">Tasa Efectiva = (1 + i/p)^p - 1</div>
+    <div class="formula">Tasa Equivalente = p2 * [(1 + i/p1)^(p1/p2) - 1]</div>
+    <h3>Explicación de variables:</h3>
+    <ul class="variables">
+      <li><strong>i:</strong> Tasa nominal anual (decimal).</li>
+      <li><strong>p:</strong> Frecuencia de capitalización al año.</li>
+      <li><strong>p1, p2:</strong> Diferentes frecuencias de capitalización.</li>
+    </ul>
+  </div>
+
+  <h2>Ejercicios Interactivos</h2>
+
+  <div class="ejercicio-container">
+    <h3>Ejercicio 1: Tasas Equivalentes</h3>
+    <p>¿Cuál es la tasa anual capitalizable por semestre equivalente al 12.96% anual compuesto por mes?</p>
+    <div class="form-group"><label>Tasa nominal anual (ej. 0.1296):</label><input id="ic4_i" type="number" value="0.1296" step="0.0001" /></div>
+    <div class="form-group"><label>Capitalización original p1 (Mensual=12):</label><input id="ic4_p1" type="number" value="12" /></div>
+    <div class="form-group"><label>Nueva capitalización p2 (Semestral=2):</label><input id="ic4_p2" type="number" value="2" /></div>
+    <button class="btn-calcular" onclick="calc4()">Calcular</button>
+    <div class="resultado-box" id="res4"></div>
+  </div>
+
+  <div class="ejercicio-container">
+    <h3>Ejercicio 2: Toma de decisiones (Tasa Efectiva)</h3>
+    <p>Opción a) 21.5% capitalizable por semestre. Opción b) 20.6% capitalizable cada semana. Calcule la tasa efectiva anual de la opción a.</p>
+    <div class="form-group"><label>Tasa nominal i (ej. 0.215):</label><input id="ic5_i" type="number" value="0.215" step="0.001" /></div>
+    <div class="form-group"><label>Capitalización p (Semestre=2):</label><input id="ic5_p" type="number" value="2" /></div>
+    <button class="btn-calcular" onclick="calc5()">Calcular Tasa Efectiva</button>
+    <div class="resultado-box" id="res5"></div>
+  </div>
+
+</div>
+
+<script>
+  function calc4() { let i = parseFloat(document.getElementById('ic4_i').value); let p1 = parseFloat(document.getElementById('ic4_p1').value); let p2 = parseFloat(document.getElementById('ic4_p2').value); let tasa_equiv = (Math.pow(1 + i/p1, p1/p2) - 1) * p2; document.getElementById('res4').style.display = 'block'; document.getElementById('res4').innerHTML = `<strong>Tasa equivalente anual:</strong> ${(tasa_equiv * 100).toFixed(2)}%`; }
+  function calc5() { let i = parseFloat(document.getElementById('ic5_i').value); let p = parseFloat(document.getElementById('ic5_p').value); let efectiva = Math.pow(1 + i/p, p) - 1; document.getElementById('res5').style.display = 'block'; document.getElementById('res5').innerHTML = `<strong>Tasa Efectiva Anual:</strong> ${(efectiva * 100).toFixed(4)}%`; }
+</script>
+
+</body>
+</html>
