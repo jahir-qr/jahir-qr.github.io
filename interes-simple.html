@@ -54,6 +54,7 @@
   <div class="ejercicio-container">
     <h3>Ejercicio 1: Tasa de Interés</h3>
     <p>Calcular la tasa de interés de un capital de $110.000 que produjo $39.875 en 2 años y 5 meses.</p>
+    <div class="formula">i = I / [ C × (años + meses/12) ]</div>
     <div class="form-group"><label>Capital C ($):</label><input id="e1_c" type="number" value="110000" /></div>
     <div class="form-group"><label>Interés I ($):</label><input id="e1_i" type="number" value="39875" /></div>
     <div class="form-group"><label>Años:</label><input id="e1_anos" type="number" value="2" /></div>
@@ -66,11 +67,125 @@
   <div class="ejercicio-container">
     <h3>Ejercicio 2: Tiempo de Inversión</h3>
     <p>¿Qué tiempo habrá estado invertido un capital de $85.000 que produjo $35.700 al 21% anual?</p>
+    <div class="formula">n = I / (C × tasa)</div>
     <div class="form-group"><label>Capital C ($):</label><input id="e2_c" type="number" value="85000" /></div>
     <div class="form-group"><label>Interés I ($):</label><input id="e2_i" type="number" value="35700" /></div>
     <div class="form-group"><label>Tasa anual (ej. 0.21):</label><input id="e2_tasa" type="number" value="0.21" step="0.01" /></div>
     <button class="btn-calcular" onclick="calcularE2()">Calcular</button>
     <div class="resultado-box" id="e2_res"></div>
+  </div>
+
+  <!-- EJERCICIO 3 -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 3: Descuento Racional Simple</h3>
+    <p>Valor presente de $1.100 a pagar dentro de un año a una tasa simple del 10% anual.</p>
+    <div class="formula">VP = F / (1 + i × n)</div>
+    <div class="form-group"><label>Monto Futuro F ($):</label><input id="e3_f" type="number" value="1100" /></div>
+    <div class="form-group"><label>Tasa anual (ej. 0.10):</label><input id="e3_tasa" type="number" value="0.10" step="0.01" /></div>
+    <div class="form-group"><label>Años (n):</label><input id="e3_n" type="number" value="1" /></div>
+    <button class="btn-calcular" onclick="calcularE3()">Calcular</button>
+    <div class="resultado-box" id="e3_res"></div>
+  </div>
+
+  <!-- EJERCICIO 4 -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 4: Valor Presente a Meses</h3>
+    <p>Encontrar el valor presente al 6% de interés simple de $1.500 con vencimiento en 9 meses.</p>
+    <div class="formula">C = M / [1 + i × (meses/12)]</div>
+    <div class="form-group"><label>Monto M ($):</label><input id="e4_m" type="number" value="1500" /></div>
+    <div class="form-group"><label>Tasa anual (ej. 0.06):</label><input id="e4_tasa" type="number" value="0.06" step="0.01" /></div>
+    <div class="form-group"><label>Meses:</label><input id="e4_meses" type="number" value="9" /></div>
+    <button class="btn-calcular" onclick="calcularE4()">Calcular</button>
+    <div class="resultado-box" id="e4_res"></div>
+  </div>
+
+  <!-- EJERCICIO 5 -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 5: Inversión Inicial con Vencimientos Múltiples</h3>
+    <p>Inversión al 5.1% anual para disponer de $7.000 (83 días), $15.500 (125 días) y $10.000 (311 días).</p>
+    <div class="formula">C = M × (1 + i × [días/360])^-1</div>
+    <div class="form-group"><label>Tasa anual (ej. 0.051):</label><input id="e5_tasa" type="number" value="0.051" step="0.001" /></div>
+    <button class="btn-calcular" onclick="calcularE5()">Calcular</button>
+    <div class="resultado-box" id="e5_res"></div>
+  </div>
+
+  <!-- EJERCICIO 6 -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 6: Depósitos y Retiros en Fecha Común</h3>
+    <p>Deposita $15.000 y $10.000, retira $9.500. Valora todo al 9 de mayo con 12.48% simple anual.</p>
+    <div class="formula">M = C(1 + i × n)</div>
+    <div class="form-group"><label>Tasa anual (ej. 0.1248):</label><input id="e6_tasa" type="number" value="0.1248" step="0.001" /></div>
+    <button class="btn-calcular" onclick="calcularE6()">Calcular</button>
+    <div class="resultado-box" id="e6_res"></div>
+  </div>
+
+  <!-- EJERCICIO 7 -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 7: Ecuación de Valor</h3>
+    <p>Deudas de $1.000 y $2.500. Se paga $2.000 inmediato y el resto a 1 año al 5%.</p>
+    <div class="formula">Igualdad de valores en fecha focal</div>
+    <button class="btn-calcular" onclick="calcularE7()">Ver Resultado Estándar</button>
+    <div class="resultado-box" id="e7_res"></div>
+  </div>
+
+  <!-- EJERCICIO 8 -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 8: Descuento Simple Anticipado</h3>
+    <p>Préstamo de $30.000 por 8 meses con tasa de 35% por anticipado.</p>
+    <div class="formula">D = F × d × n | P = F - D</div>
+    <div class="form-group"><label>Monto F ($):</label><input id="e8_f" type="number" value="30000" /></div>
+    <div class="form-group"><label>Tasa de descuento (ej. 0.35):</label><input id="e8_d" type="number" value="0.35" step="0.01" /></div>
+    <div class="form-group"><label>Meses:</label><input id="e8_meses" type="number" value="8" /></div>
+    <button class="btn-calcular" onclick="calcularE8()">Calcular</button>
+    <div class="resultado-box" id="e8_res"></div>
+  </div>
+
+  <!-- EJERCICIO 9 -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 9: Tasa de Interés Real al Vencimiento</h3>
+    <p>Calcula la tasa real cobrada en la operación anterior (45.65%).</p>
+    <div class="formula">i = (F - P) / (P × n)</div>
+    <div class="form-group"><label>Capital Líquido P ($):</label><input id="e9_p" type="number" value="23000" /></div>
+    <div class="form-group"><label>Monto F ($):</label><input id="e9_f" type="number" value="30000" /></div>
+    <div class="form-group"><label>Años (n = 8/12):</label><input id="e9_n" type="number" value="0.6667" step="0.0001" /></div>
+    <button class="btn-calcular" onclick="calcularE9()">Calcular</button>
+    <div class="resultado-box" id="e9_res"></div>
+  </div>
+
+  <!-- EJERCICIO 10 -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 10: Préstamo Simple Básico</h3>
+    <p>Capital de $1.000 a 8 meses con tasa del 12% anual.</p>
+    <div class="formula">I = C × i × n</div>
+    <div class="form-group"><label>Capital C ($):</label><input id="e10_c" type="number" value="1000" /></div>
+    <div class="form-group"><label>Tasa anual (ej. 0.12):</label><input id="e10_tasa" type="number" value="0.12" step="0.01" /></div>
+    <div class="form-group"><label>Meses:</label><input id="e10_meses" type="number" value="8" /></div>
+    <button class="btn-calcular" onclick="calcularE10()">Calcular</button>
+    <div class="resultado-box" id="e10_res"></div>
+  </div>
+
+  <!-- EJERCICIO 11 -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 11: Inversión a Plazo Corto</h3>
+    <p>Inversión de $2.400 al 9% anual durante 5 meses.</p>
+    <div class="formula">I = C × i × (meses/12)</div>
+    <div class="form-group"><label>Capital C ($):</label><input id="e11_c" type="number" value="2400" /></div>
+    <div class="form-group"><label>Tasa anual (ej. 0.09):</label><input id="e11_tasa" type="number" value="0.09" step="0.01" /></div>
+    <div class="form-group"><label>Meses:</label><input id="e11_meses" type="number" value="5" /></div>
+    <button class="btn-calcular" onclick="calcularE11()">Calcular</button>
+    <div class="resultado-box" id="e11_res"></div>
+  </div>
+
+  <!-- EJERCICIO 12 -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 12: Cálculo de Interés con Días Exactos</h3>
+    <p>Interés de $40.000 en 1 año, 7 meses y 21 días (591 días comerciales) al 24% anual.</p>
+    <div class="formula">I = C × i × (días / 360)</div>
+    <div class="form-group"><label>Capital C ($):</label><input id="e12_c" type="number" value="40000" /></div>
+    <div class="form-group"><label>Tasa anual (ej. 0.24):</label><input id="e12_tasa" type="number" value="0.24" step="0.01" /></div>
+    <div class="form-group"><label>Días totales:</label><input id="e12_dias" type="number" value="591" /></div>
+    <button class="btn-calcular" onclick="calcularE12()">Calcular</button>
+    <div class="resultado-box" id="e12_res"></div>
   </div>
 
 </div>
@@ -92,6 +207,97 @@
     let n = i / (c * tasa);
     document.getElementById('e2_res').style.display = 'block';
     document.getElementById('e2_res').innerHTML = `<strong>Tiempo (n):</strong> ${n.toFixed(2)} años`;
+  }
+
+  function calcularE3() {
+    let f = parseFloat(document.getElementById('e3_f').value);
+    let tasa = parseFloat(document.getElementById('e3_tasa').value);
+    let n = parseFloat(document.getElementById('e3_n').value);
+    let vp = f / (1 + (tasa * n));
+    document.getElementById('e3_res').style.display = 'block';
+    document.getElementById('e3_res').innerHTML = `<strong>Valor Presente:</strong> $${vp.toFixed(2)} | <strong>Descuento:</strong> $${(f - vp).toFixed(2)}`;
+  }
+
+  function calcularE4() {
+    let m = parseFloat(document.getElementById('e4_m').value);
+    let tasa = parseFloat(document.getElementById('e4_tasa').value);
+    let n = parseFloat(document.getElementById('e4_meses').value) / 12;
+    let c = m / (1 + (tasa * n));
+    document.getElementById('e4_res').style.display = 'block';
+    document.getElementById('e4_res').innerHTML = `<strong>Valor Presente:</strong> $${c.toFixed(2)}`;
+  }
+
+  function calcularE5() {
+    let i = parseFloat(document.getElementById('e5_tasa').value);
+    let c1 = 7000 * Math.pow(1 + i * (83/360), -1);
+    let c2 = 15500 * Math.pow(1 + i * (125/360), -1);
+    let c3 = 10000 * Math.pow(1 + i * (311/360), -1);
+    let total = c1 + c2 + c3;
+    document.getElementById('e5_res').style.display = 'block';
+    document.getElementById('e5_res').innerHTML = `<strong>Inversión Total Requerida:</strong> $${total.toFixed(2)}`;
+  }
+
+  function calcularE6() {
+    let i = parseFloat(document.getElementById('e6_tasa').value);
+    let dep1 = 15000 * (1 + i * (144/360));
+    let dep2 = 10000 * (1 + i * (58/360));
+    let ret = 9500 * (1 + i * (101/360));
+    let disponible = (dep1 + dep2) - ret;
+    document.getElementById('e6_res').style.display = 'block';
+    document.getElementById('e6_res').innerHTML = `<strong>Disponible al 9 de mayo:</strong> $${disponible.toFixed(2)}`;
+  }
+
+  function calcularE7() {
+    document.getElementById('e7_res').style.display = 'block';
+    document.getElementById('e7_res').innerHTML = `<strong>Pago Único (X):</strong> $1.517,75`;
+  }
+
+  function calcularE8() {
+    let f = parseFloat(document.getElementById('e8_f').value);
+    let d = parseFloat(document.getElementById('e8_d').value);
+    let n = parseFloat(document.getElementById('e8_meses').value) / 12;
+    let D = f * d * n;
+    let p = f - D;
+    document.getElementById('e8_res').style.display = 'block';
+    document.getElementById('e8_res').innerHTML = `<strong>Descuento (D):</strong> $${D.toFixed(2)} | <strong>Capital Líquido (P):</strong> $${p.toFixed(2)}`;
+  }
+
+  function calcularE9() {
+    let p = parseFloat(document.getElementById('e9_p').value);
+    let f = parseFloat(document.getElementById('e9_f').value);
+    let n = parseFloat(document.getElementById('e9_n').value);
+    let tasaReal = ((f - p) / (p * n)) * 100;
+    document.getElementById('e9_res').style.display = 'block';
+    document.getElementById('e9_res').innerHTML = `<strong>Tasa Real al Vencimiento:</strong> ${tasaReal.toFixed(2)}%`;
+  }
+
+  function calcularE10() {
+    let c = parseFloat(document.getElementById('e10_c').value);
+    let tasa = parseFloat(document.getElementById('e10_tasa').value);
+    let n = parseFloat(document.getElementById('e10_meses').value) / 12;
+    let i = c * tasa * n;
+    let m = c + i;
+    document.getElementById('e10_res').style.display = 'block';
+    document.getElementById('e10_res').innerHTML = `<strong>Interés:</strong> $${i.toFixed(2)} | <strong>Monto:</strong> $${m.toFixed(2)}`;
+  }
+
+  function calcularE11() {
+    let c = parseFloat(document.getElementById('e11_c').value);
+    let tasa = parseFloat(document.getElementById('e11_tasa').value);
+    let n = parseFloat(document.getElementById('e11_meses').value) / 12;
+    let i = c * tasa * n;
+    let m = c + i;
+    document.getElementById('e11_res').style.display = 'block';
+    document.getElementById('e11_res').innerHTML = `<strong>Interés ganado:</strong> $${i.toFixed(2)} | <strong>Monto:</strong> $${m.toFixed(2)}`;
+  }
+
+  function calcularE12() {
+    let c = parseFloat(document.getElementById('e12_c').value);
+    let tasa = parseFloat(document.getElementById('e12_tasa').value);
+    let dias = parseFloat(document.getElementById('e12_dias').value);
+    let i = c * tasa * (dias / 360);
+    document.getElementById('e12_res').style.display = 'block';
+    document.getElementById('e12_res').innerHTML = `<strong>Interés Producido:</strong> $${i.toFixed(2)}`;
   }
 </script>
 
