@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interés Simple - Ingeniería Económica</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #334155; margin: 0; padding: 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .btn-volver { display: inline-block; background: #64748b; color: white; text-decoration: none; padding: 10px 15px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px; }
+    .btn-volver:hover { background: #475569; }
+    h1, h2, h3 { color: #0f766e; }
+    .teoria-box { background: #f1f5f9; padding: 20px; border-radius: 8px; margin-bottom: 30px; border-left: 4px solid #0f766e; }
+    .formula { font-family: monospace; font-size: 1.2em; text-align: center; background: white; padding: 10px; border-radius: 6px; margin: 15px 0; border: 1px solid #cbd5e1; }
+    .variables { margin-top: 10px; font-size: 0.95em; }
+    .variables li { margin-bottom: 5px; }
+    .ejercicio-container { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 25px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: #334155; font-size: 14px; }
+    .form-group input { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    .btn-calcular { background: #0f766e; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; }
+    .btn-calcular:hover { background: #115e59; }
+    .resultado-box { margin-top: 15px; padding: 12px; background: #ccfbf1; border-left: 4px solid #0f766e; border-radius: 4px; color: #134e4a; font-size: 14px; display: none; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="btn-volver">← Volver al Menú Principal</a>
+
+  <h1>1. Interés Simple</h1>
+
+  <div class="teoria-box">
+    <h2>Concepto</h2>
+    <p>El interés simple es el beneficio o rentabilidad que genera un capital inicial durante un período determinado, donde los intereses producidos no se acumulan al capital para generar nuevos intereses.</p>
+    
+    <h2>Fórmulas Generales</h2>
+    <div class="formula">I = C × i × n</div>
+    <div class="formula">M = C(1 + i × n)</div>
+    
+    <h3>Explicación de las variables:</h3>
+    <ul class="variables">
+      <li><strong>I:</strong> Interés generado (ganancia).</li>
+      <li><strong>C:</strong> Capital inicial (Valor presente).</li>
+      <li><strong>i:</strong> Tasa de interés (expresada en decimal, ej. 0.05 para 5%).</li>
+      <li><strong>n:</strong> Tiempo o plazo (en años, meses, días, etc. Debe coincidir con la unidad de la tasa).</li>
+      <li><strong>M:</strong> Monto o Valor Futuro (Capital + Interés).</li>
+    </ul>
+  </div>
+
+  <h2>Ejercicios Interactivos</h2>
+
+  <!-- EJERCICIO 1 -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 1: Tasa de Interés</h3>
+    <p>Calcular la tasa de interés de un capital de $110.000 que produjo $39.875 en 2 años y 5 meses.</p>
+    <div class="form-group"><label>Capital C ($):</label><input id="e1_c" type="number" value="110000" /></div>
+    <div class="form-group"><label>Interés I ($):</label><input id="e1_i" type="number" value="39875" /></div>
+    <div class="form-group"><label>Años:</label><input id="e1_anos" type="number" value="2" /></div>
+    <div class="form-group"><label>Meses:</label><input id="e1_meses" type="number" value="5" /></div>
+    <button class="btn-calcular" onclick="calcularE1()">Calcular</button>
+    <div class="resultado-box" id="e1_res"></div>
+  </div>
+
+  <!-- EJERCICIO 2 -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 2: Tiempo de Inversión</h3>
+    <p>¿Qué tiempo habrá estado invertido un capital de $85.000 que produjo $35.700 al 21% anual?</p>
+    <div class="form-group"><label>Capital C ($):</label><input id="e2_c" type="number" value="85000" /></div>
+    <div class="form-group"><label>Interés I ($):</label><input id="e2_i" type="number" value="35700" /></div>
+    <div class="form-group"><label>Tasa anual (ej. 0.21):</label><input id="e2_tasa" type="number" value="0.21" step="0.01" /></div>
+    <button class="btn-calcular" onclick="calcularE2()">Calcular</button>
+    <div class="resultado-box" id="e2_res"></div>
+  </div>
+
+</div>
+
+<script>
+  function calcularE1() {
+    let c = parseFloat(document.getElementById('e1_c').value);
+    let i = parseFloat(document.getElementById('e1_i').value);
+    let tiempo = parseFloat(document.getElementById('e1_anos').value) + (parseFloat(document.getElementById('e1_meses').value) / 12);
+    let tasa = (i / (c * tiempo)) * 100;
+    document.getElementById('e1_res').style.display = 'block';
+    document.getElementById('e1_res').innerHTML = `<strong>Tasa anual:</strong> ${tasa.toFixed(2)} %`;
+  }
+
+  function calcularE2() {
+    let c = parseFloat(document.getElementById('e2_c').value);
+    let i = parseFloat(document.getElementById('e2_i').value);
+    let tasa = parseFloat(document.getElementById('e2_tasa').value);
+    let n = i / (c * tasa);
+    document.getElementById('e2_res').style.display = 'block';
+    document.getElementById('e2_res').innerHTML = `<strong>Tiempo (n):</strong> ${n.toFixed(2)} años`;
+  }
+</script>
+
+</body>
+</html>
