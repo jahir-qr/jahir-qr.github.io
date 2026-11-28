@@ -6,26 +6,26 @@
   <title>Diagramas de Tiempo - Ingeniería Económica</title>
   <style>
     body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #334155; margin: 0; padding: 20px; }
-    .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
     .btn-volver { display: inline-block; background: #64748b; color: white; text-decoration: none; padding: 10px 15px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px; }
     .btn-volver:hover { background: #475569; }
     h1, h2, h3 { color: #0f766e; }
     .teoria-box { background: #f1f5f9; padding: 20px; border-radius: 8px; margin-bottom: 30px; border-left: 4px solid #0f766e; }
     
-    /* Estilos para el Diagrama de Tiempo Visual */
-    .diagrama-container { background: white; border: 1px solid #cbd5e1; border-radius: 12px; padding: 40px 20px; margin: 20px 0; text-align: center; overflow-x: auto; }
-    .linea-tiempo { position: relative; height: 4px; background-color: #0f766e; width: 80%; margin: 50px auto; display: flex; justify-content: space-between; align-items: center; }
-    .punto { position: relative; width: 16px; height: 16px; background-color: #0f766e; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 0 2px #0f766e; }
-    .etiqueta-tiempo { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #334155; font-size: 14px; }
-    .flecha-flujo { position: absolute; width: 2px; height: 60px; background-color: #ef4444; left: 50%; transform: translateX(-50%); }
-    .flecha-arriba { bottom: 10px; }
-    .flecha-abajo { top: 10px; }
-    .flecha-flujo::after { content: ''; position: absolute; left: -5px; border-left: 6px solid transparent; border-right: 6px solid transparent; }
-    .flecha-arriba::after { bottom: 0; border-bottom: 8px solid #ef4444; }
-    .flecha-abajo::after { top: 0; border-top: 8px solid #ef4444; }
-    .monto-texto { position: absolute; font-size: 13px; font-weight: bold; color: #ef4444; width: 100px; left: 50%; transform: translateX(-50%); }
-    .monto-arriba { bottom: 75px; text-align: center; }
-    .monto-abajo { top: 75px; text-align: center; }
+    .ejercicio-container { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 40px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .ejercicio-header { border-bottom: 2px solid #0f766e; padding-bottom: 10px; margin-bottom: 20px; }
+    .ejercicio-header h3 { margin: 0; color: #0f766e; }
+    .ejercicio-header p { margin: 5px 0 0 0; font-size: 14px; color: #64748b; }
+    
+    .form-grid { display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; }
+    .form-group { flex: 1 1 120px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: #334155; font-size: 13px; }
+    .form-group input { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    
+    .resultado-destacado { background: #ccfbf1; border: 1px solid #0f766e; border-radius: 8px; padding: 15px; text-align: center; margin-top: 20px; font-size: 15px; }
+    .resultado-destacado strong { color: #0f766e; font-size: 1.1em; }
+
+    .diagrama-container { background: white; border: 1px solid #cbd5e1; border-radius: 12px; padding: 10px; margin: 20px 0; text-align: center; overflow-x: auto; }
   </style>
 </head>
 <body>
@@ -33,62 +33,358 @@
 <div class="container">
   <a href="index.html" class="btn-volver">← Volver al Menú Principal</a>
 
-  <h1>4. Diagramas de Tiempo</h1>
+  <h1>3. Diagramas de Tiempo</h1>
 
   <div class="teoria-box">
     <h2>Concepto</h2>
-    <p>Un diagrama de tiempo (o diagrama económico) es una herramienta gráfica que ubica en una línea recta las fechas, cantidades y plazos de una operación financiera. Su objetivo es facilitar la visualización de los flujos de caja (ingresos y egresos) para poder trasladarlos a una <strong>fecha focal</strong> común.</p>
+    <p>Un diagrama de tiempo ubica en una línea recta las fechas, cantidades y plazos de una operación. Su objetivo es facilitar la visualización de los flujos de caja para poder trasladarlos a una <strong>fecha focal</strong> común.</p>
+    <p>Cambia los datos en las cajas de texto y observa cómo las curvas se ajustan automáticamente al resultado.</p>
+  </div>
+
+  <!-- ==========================================
+       EJERCICIO 1
+       ========================================== -->
+  <div class="ejercicio-container">
+    <div class="ejercicio-header">
+      <h3>Ejercicio 1: Retiros Iguales</h3>
+      <p>Pedro Olivo deposita $25,000 hoy al 0.75% quincenal. Hace 2 retiros iguales (X) en los meses 2 y 6. Deposita $20,000 en el mes 9. Retira el balance ($24,894.97) en el mes 12.</p>
+    </div>
     
-    <h3>Reglas para construirlo:</h3>
-    <ul>
-      <li>Se anota el tiempo en la línea horizontal (inicio, meses, años).</li>
-      <li><strong>Flechas hacia arriba:</strong> Representan ingresos, depósitos o entradas de dinero.</li>
-      <li><strong>Flechas hacia abajo:</strong> Representan egresos, retiros, pagos o salidas de dinero.</li>
-      <li><strong>Fecha focal:</strong> Es el punto de la línea donde se van a comparar (sumar o restar) todos los valores. Puede ser hoy (periodo 0) o cualquier fecha futura.</li>
-    </ul>
-  </div>
+    <div class="form-grid">
+      <div class="form-group"><label>Dep. 1 (Hoy):</label><input id="e1_d1" type="number" value="25000" oninput="calcE1()" /></div>
+      <div class="form-group"><label>Dep. 2 (Mes 9):</label><input id="e1_d2" type="number" value="20000" oninput="calcE1()" /></div>
+      <div class="form-group"><label>Balance (Mes 12):</label><input id="e1_bal" type="number" value="24894.97" step="0.01" oninput="calcE1()" /></div>
+      <div class="form-group"><label>Tasa Quinc.:</label><input id="e1_i" type="number" value="0.0075" step="0.0001" oninput="calcE1()" /></div>
+    </div>
 
-  <h2>Ejemplo Visual</h2>
-  <p>Imagina un préstamo donde recibes $1,000 hoy (periodo 0) y pagas $600 en el mes 1 y $600 en el mes 2.</p>
+    <div class="resultado-destacado">
+      El valor de los 2 retiros iguales (X) es: <strong id="e1_x">...</strong>
+    </div>
 
-  <div class="diagrama-container">
-    <div class="linea-tiempo">
-      <!-- Punto 0 -->
-      <div class="punto">
-        <div class="etiqueta-tiempo">0</div>
-        <div class="flecha-flujo flecha-arriba"></div>
-        <div class="monto-texto monto-arriba">$1,000</div>
-      </div>
-      <!-- Punto 1 -->
-      <div class="punto">
-        <div class="etiqueta-tiempo">1</div>
-        <div class="flecha-flujo flecha-abajo"></div>
-        <div class="monto-texto monto-abajo">$600</div>
-      </div>
-      <!-- Punto 2 -->
-      <div class="punto">
-        <div class="etiqueta-tiempo">2</div>
-        <div class="flecha-flujo flecha-abajo"></div>
-        <div class="monto-texto monto-abajo">$600</div>
-      </div>
+    <div class="diagrama-container">
+      <svg id="svg1" width="100%" height="250" viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="150" x2="750" y2="150" stroke="#64748b" stroke-width="2" />
+        
+        <!-- Marcas de tiempo (0, 4q, 12q, 18q, 24q) -->
+        <circle cx="50" cy="150" r="4" fill="#64748b" /><text x="50" y="130" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">0</text>
+        <circle cx="250" cy="150" r="4" fill="#64748b" /><text x="250" y="130" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">4 q (2m)</text>
+        <circle cx="400" cy="150" r="4" fill="#64748b" /><text x="400" y="130" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">12 q (6m)</text>
+        <circle cx="550" cy="150" r="4" fill="#64748b" /><text x="550" y="130" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">18 q (9m)</text>
+        <circle cx="750" cy="150" r="5" fill="#ef4444" /><text x="750" y="130" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">24 q (12m)</text>
+
+        <!-- Curvas -->
+        <path id="e1_c1" d="" fill="transparent" stroke="#10b981" stroke-width="2" />
+        <path id="e1_c2" d="" fill="transparent" stroke="#ef4444" stroke-width="2" />
+        <path id="e1_c3" d="" fill="transparent" stroke="#ef4444" stroke-width="2" />
+        <path id="e1_c4" d="" fill="transparent" stroke="#10b981" stroke-width="2" />
+        <path id="e1_c5" d="" fill="transparent" stroke="#10b981" stroke-width="2" />
+
+        <!-- Textos -->
+        <text id="e1_t1" x="50" y="175" font-family="Arial" font-size="12" fill="#10b981" font-weight="bold">$25k</text>
+        <text id="e1_t2" x="250" y="175" font-family="Arial" font-size="12" fill="#ef4444" font-weight="bold">X</text>
+        <text id="e1_t3" x="400" y="175" font-family="Arial" font-size="12" fill="#ef4444" font-weight="bold">X</text>
+        <text id="e1_t4" x="550" y="175" font-family="Arial" font-size="12" fill="#10b981" font-weight="bold">$20k</text>
+        <text id="e1_t5" x="750" y="175" font-family="Arial" font-size="12" fill="#10b981" font-weight="bold">$24.8k</text>
+      </svg>
     </div>
   </div>
 
-  <div class="teoria-box">
-    <h2>Fórmulas aplicadas en los diagramas</h2>
-    <p>Para mover el dinero en el tiempo dentro de un diagrama, usamos las fórmulas de interés simple (o compuesto):</p>
-    <div class="formula" style="font-family: monospace; font-size: 1.2em; text-align: center; background: white; padding: 10px; border-radius: 6px; margin: 15px 0; border: 1px solid #cbd5e1;">
-      M = C(1 + i × n) | C = M / (1 + i × n)
+  <!-- ==========================================
+       EJERCICIO 2
+       ========================================== -->
+  <div class="ejercicio-container">
+    <div class="ejercicio-header">
+      <h3>Ejercicio 2: Reestructuración de Deuda</h3>
+      <p>Deuda de $180,000 (meses 4 y 8). Se liquida con 4 abonos semestrales (meses 0, 6, 12, 18). Pago 1 es X, Pagos 2 y 3 son 2X, Pago 4 es 3X. Tasa: 3% bimestral.</p>
     </div>
-    <ul class="variables">
-      <li><strong>M:</strong> Monto futuro (se ubica a la derecha del diagrama).</li>
-      <li><strong>C:</strong> Capital o valor presente (se ubica a la izquierda).</li>
-      <li><strong>i:</strong> Tasa de interés.</li>
-      <li><strong>n:</strong> Tiempo entre las dos fechas.</li>
-    </ul>
+    
+    <div class="form-grid">
+      <div class="form-group"><label>Deuda 1:</label><input id="e2_d1" type="number" value="180000" oninput="calcE2()" /></div>
+      <div class="form-group"><label>Deuda 2:</label><input id="e2_d2" type="number" value="180000" oninput="calcE2()" /></div>
+      <div class="form-group"><label>Tasa Bim.:</label><input id="e2_i" type="number" value="0.03" step="0.01" oninput="calcE2()" /></div>
+    </div>
+
+    <div class="resultado-destacado">
+      Pago 1 (X): <strong id="e2_x">...</strong> | Pagos 2 y 3 (2X): <strong id="e2_2x">...</strong> | Pago 4 (3X): <strong id="e2_3x">...</strong>
+    </div>
+
+    <div class="diagrama-container">
+      <svg id="svg2" width="100%" height="250" viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="150" x2="750" y2="150" stroke="#64748b" stroke-width="2" />
+        
+        <!-- Marcas de tiempo (0, 4m, 6m, 8m, 12m, 18m) -->
+        <circle cx="50" cy="150" r="4" fill="#64748b" /><text x="50" y="130" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">0 m</text>
+        <circle cx="250" cy="150" r="4" fill="#64748b" /><text x="250" y="130" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">4 m</text>
+        <circle cx="350" cy="150" r="4" fill="#64748b" /><text x="350" y="130" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">6 m</text>
+        <circle cx="400" cy="150" r="4" fill="#64748b" /><text x="400" y="130" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">8 m</text>
+        <circle cx="550" cy="150" r="4" fill="#64748b" /><text x="550" y="130" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">12 m</text>
+        <circle cx="750" cy="150" r="5" fill="#ef4444" /><text x="750" y="130" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">18 m</text>
+
+        <!-- Curvas -->
+        <path id="e2_c1" d="" fill="transparent" stroke="#ef4444" stroke-width="2" />
+        <path id="e2_c2" d="" fill="transparent" stroke="#ef4444" stroke-width="2" />
+        <path id="e2_c3" d="" fill="transparent" stroke="#10b981" stroke-width="2" />
+        <path id="e2_c4" d="" fill="transparent" stroke="#10b981" stroke-width="2" />
+        <path id="e2_c5" d="" fill="transparent" stroke="#10b981" stroke-width="2" />
+        <path id="e2_c6" d="" fill="transparent" stroke="#10b981" stroke-width="2" />
+
+        <!-- Textos -->
+        <text id="e2_t1" x="50" y="175" font-family="Arial" font-size="12" fill="#10b981" font-weight="bold">X</text>
+        <text id="e2_t2" x="250" y="175" font-family="Arial" font-size="12" fill="#ef4444" font-weight="bold">$180k</text>
+        <text id="e2_t3" x="400" y="175" font-family="Arial" font-size="12" fill="#ef4444" font-weight="bold">$180k</text>
+        <text id="e2_t4" x="350" y="175" font-family="Arial" font-size="12" fill="#10b981" font-weight="bold">2X</text>
+        <text id="e2_t5" x="550" y="175" font-family="Arial" font-size="12" fill="#10b981" font-weight="bold">2X</text>
+        <text id="e2_t6" x="750" y="175" font-family="Arial" font-size="12" fill="#10b981" font-weight="bold">3X</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       EJERCICIO 3
+       ========================================== -->
+  <div class="ejercicio-container">
+    <div class="ejercicio-header">
+      <h3>Ejercicio 3: Valor Futuro</h3>
+      <p>Se invierten $1.500 al 1,5% efectivo mensual durante 8 meses.</p>
+    </div>
+    
+    <div class="form-grid">
+      <div class="form-group"><label>Capital (P):</label><input id="e3_p" type="number" value="1500" oninput="calcE3()" /></div>
+      <div class="form-group"><label>Tasa Mensual:</label><input id="e3_i" type="number" value="0.015" step="0.001" oninput="calcE3()" /></div>
+      <div class="form-group"><label>Meses (n):</label><input id="e3_n" type="number" value="8" oninput="calcE3()" /></div>
+    </div>
+
+    <div class="resultado-destacado">
+      El Valor Futuro es: <strong id="e3_f">...</strong>
+    </div>
+
+    <div class="diagrama-container">
+      <svg id="svg3" width="100%" height="200" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="100" x2="750" y2="100" stroke="#64748b" stroke-width="2" />
+        
+        <circle cx="50" cy="100" r="4" fill="#64748b" /><text x="50" y="80" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">0 (Hoy)</text>
+        <circle cx="750" cy="100" r="5" fill="#ef4444" /><text id="svg_e3_n" x="750" y="80" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">8 m</text>
+
+        <path id="e3_c1" d="" fill="transparent" stroke="#3b82f6" stroke-width="2" />
+        <path id="e3_c2" d="" fill="transparent" stroke="#10b981" stroke-width="2" />
+
+        <text id="e3_t1" x="50" y="125" font-family="Arial" font-size="12" fill="#3b82f6" font-weight="bold">$1,500</text>
+        <text id="e3_t2" x="750" y="125" font-family="Arial" font-size="12" fill="#10b981" font-weight="bold">F</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       EJERCICIO 4
+       ========================================== -->
+  <div class="ejercicio-container">
+    <div class="ejercicio-header">
+      <h3>Ejercicio 4: Valor Actual</h3>
+      <p>Una obligación de $4.800 vence en 12 meses. Halle su valor actual al 1,2% mensual.</p>
+    </div>
+    
+    <div class="form-grid">
+      <div class="form-group"><label>Valor Futuro (F):</label><input id="e4_f" type="number" value="4800" oninput="calcE4()" /></div>
+      <div class="form-group"><label>Tasa Mensual:</label><input id="e4_i" type="number" value="0.012" step="0.001" oninput="calcE4()" /></div>
+      <div class="form-group"><label>Meses (n):</label><input id="e4_n" type="number" value="12" oninput="calcE4()" /></div>
+    </div>
+
+    <div class="resultado-destacado">
+      El Valor Actual (Presente) es: <strong id="e4_p">...</strong>
+    </div>
+
+    <div class="diagrama-container">
+      <svg id="svg4" width="100%" height="200" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="100" x2="750" y2="100" stroke="#64748b" stroke-width="2" />
+        
+        <circle cx="50" cy="100" r="4" fill="#64748b" /><text x="50" y="80" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">0 (Hoy)</text>
+        <circle cx="750" cy="100" r="5" fill="#ef4444" /><text id="svg_e4_n" x="750" y="80" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">12 m</text>
+
+        <path id="e4_c1" d="" fill="transparent" stroke="#10b981" stroke-width="2" />
+        <path id="e4_c2" d="" fill="transparent" stroke="#3b82f6" stroke-width="2" />
+
+        <text id="e4_t1" x="50" y="125" font-family="Arial" font-size="12" fill="#10b981" font-weight="bold">P</text>
+        <text id="e4_t2" x="750" y="125" font-family="Arial" font-size="12" fill="#3b82f6" font-weight="bold">$4,800</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       EJERCICIO 5
+       ========================================== -->
+  <div class="ejercicio-container">
+    <div class="ejercicio-header">
+      <h3>Ejercicio 5: Fecha Focal (Mes 6)</h3>
+      <p>Deuda de $2.500 hoy y otra de $1.800 en 4 meses. Se paga $2.000 hoy y X en 6 meses. Tasa: 1,8% mensual. Fecha focal en el mes 6.</p>
+    </div>
+    
+    <div class="form-grid">
+      <div class="form-group"><label>Deuda 1 (Hoy):</label><input id="e5_d1" type="number" value="2500" oninput="calcE5()" /></div>
+      <div class="form-group"><label>Deuda 2 (Mes 4):</label><input id="e5_d2" type="number" value="1800" oninput="calcE5()" /></div>
+      <div class="form-group"><label>Pago 1 (Hoy):</label><input id="e5_p1" type="number" value="2000" oninput="calcE5()" /></div>
+      <div class="form-group"><label>Tasa Mensual:</label><input id="e5_i" type="number" value="0.018" step="0.001" oninput="calcE5()" /></div>
+    </div>
+
+    <div class="resultado-destacado">
+      El valor del pago (X) en el mes 6 es: <strong id="e5_x">...</strong>
+    </div>
+
+    <div class="diagrama-container">
+      <svg id="svg5" width="100%" height="250" viewBox="0 0 800 250" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="150" x2="750" y2="150" stroke="#64748b" stroke-width="2" />
+        
+        <circle cx="50" cy="150" r="4" fill="#64748b" /><text x="50" y="130" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">0 m</text>
+        <circle cx="450" cy="150" r="4" fill="#64748b" /><text x="450" y="130" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">4 m</text>
+        <circle cx="750" cy="150" r="5" fill="#ef4444" /><text x="750" y="130" font-family="Arial" font-size="14" fill="#334155" text-anchor="middle">6 m (FF)</text>
+
+        <!-- Curvas -->
+        <path id="e5_c1" d="" fill="transparent" stroke="#ef4444" stroke-width="2" />
+        <path id="e5_c2" d="" fill="transparent" stroke="#ef4444" stroke-width="2" />
+        <path id="e5_c3" d="" fill="transparent" stroke="#10b981" stroke-width="2" />
+        <path id="e5_c4" d="" fill="transparent" stroke="#10b981" stroke-width="2" />
+
+        <text id="e5_t1" x="50" y="175" font-family="Arial" font-size="12" fill="#ef4444" font-weight="bold">$2,500</text>
+        <text id="e5_t2" x="450" y="175" font-family="Arial" font-size="12" fill="#ef4444" font-weight="bold">$1,800</text>
+        <text id="e5_t3" x="50" y="125" font-family="Arial" font-size="12" fill="#10b981" font-weight="bold">$2,000</text>
+        <text id="e5_t4" x="750" y="175" font-family="Arial" font-size="12" fill="#10b981" font-weight="bold">X</text>
+      </svg>
+    </div>
   </div>
 
 </div>
+
+<script>
+  const formato = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+
+  function drawCurve(id, startX, endX, baseY, val, maxVal, isIncome) {
+    let maxAltura = 80; 
+    let proporcion = (val / maxVal) * maxAltura;
+    if (proporcion < 10) proporcion = 10; 
+    
+    let controlY = isIncome ? (baseY - proporcion) : (baseY + proporcion);
+    let midX = (startX + endX) / 2;
+    
+    let d = `M ${startX} ${baseY} Q ${midX} ${controlY} ${endX} ${baseY}`;
+    document.getElementById(id).setAttribute('d', d);
+  }
+
+  function calcE1() {
+    let d1 = parseFloat(document.getElementById('e1_d1').value) || 0;
+    let d2 = parseFloat(document.getElementById('e1_d2').value) || 0;
+    let bal = parseFloat(document.getElementById('e1_bal').value) || 0;
+    let i = parseFloat(document.getElementById('e1_i').value) || 0;
+    
+    let num = (d1 * Math.pow(1 + i, 24)) + (d2 * Math.pow(1 + i, 6)) - bal;
+    let den = Math.pow(1 + i, 20) + Math.pow(1 + i, 12);
+    let x = num / den;
+    
+    document.getElementById('e1_x').innerText = formato.format(x);
+    document.getElementById('e1_t1').innerText = formato.format(d1);
+    document.getElementById('e1_t2').innerText = formato.format(x);
+    document.getElementById('e1_t3').innerText = formato.format(x);
+    document.getElementById('e1_t4').innerText = formato.format(d2);
+    document.getElementById('e1_t5').innerText = formato.format(bal);
+
+    let max = Math.max(d1, d2, bal, x, 1000);
+    // d1: 0 a 24q ; d2: 18q a 24q ; bal: 24q
+    drawCurve('e1_c1', 50, 750, 150, d1, max, true);
+    drawCurve('e1_c2', 250, 750, 150, x, max, false);
+    drawCurve('e1_c3', 400, 750, 150, x, max, false);
+    drawCurve('e1_c4', 550, 750, 150, d2, max, true);
+    drawCurve('e1_c5', 750, 750, 150, bal, max, true);
+  }
+
+  function calcE2() {
+    let d1 = parseFloat(document.getElementById('e2_d1').value) || 0;
+    let d2 = parseFloat(document.getElementById('e2_d2').value) || 0;
+    let i = parseFloat(document.getElementById('e2_i').value) || 0;
+    
+    let num = (d1 * Math.pow(1 + i, -2)) + (d2 * Math.pow(1 + i, -4));
+    let den = 1 + 2*Math.pow(1 + i, -3) + 2*Math.pow(1 + i, -6) + 3*Math.pow(1 + i, -9);
+    let x = num / den;
+    
+    document.getElementById('e2_x').innerText = formato.format(x);
+    document.getElementById('e2_2x').innerText = formato.format(x * 2);
+    document.getElementById('e2_3x').innerText = formato.format(x * 3);
+
+    document.getElementById('e2_t1').innerText = formato.format(x);
+    document.getElementById('e2_t2').innerText = formato.format(d1);
+    document.getElementById('e2_t3').innerText = formato.format(d2);
+    document.getElementById('e2_t4').innerText = formato.format(x*2);
+    document.getElementById('e2_t5').innerText = formato.format(x*2);
+    document.getElementById('e2_t6').innerText = formato.format(x*3);
+
+    let max = Math.max(d1, d2, x*3, 1000);
+    // d1: 4m a 18m ; d2: 8m a 18m ; p1: 0 a 18m ; p2: 6m a 18m ; p3: 12m a 18m ; p4: 18m
+    drawCurve('e2_c1', 250, 750, 150, d1, max, false);
+    drawCurve('e2_c2', 400, 750, 150, d2, max, false);
+    drawCurve('e2_c3', 50, 750, 150, x, max, true);
+    drawCurve('e2_c4', 350, 750, 150, x*2, max, true);
+    drawCurve('e2_c5', 550, 750, 150, x*2, max, true);
+    drawCurve('e2_c6', 750, 750, 150, x*3, max, true);
+  }
+
+  function calcE3() {
+    let p = parseFloat(document.getElementById('e3_p').value) || 0;
+    let i = parseFloat(document.getElementById('e3_i').value) || 0;
+    let n = parseFloat(document.getElementById('e3_n').value) || 0;
+    
+    let f = p * Math.pow(1 + i, n);
+    
+    document.getElementById('e3_f').innerText = formato.format(f);
+    document.getElementById('e3_t1').innerText = formato.format(p);
+    document.getElementById('e3_t2').innerText = formato.format(f);
+    document.getElementById('svg_e3_n').innerText = n + " m";
+
+    let max = Math.max(p, f, 1000);
+    drawCurve('e3_c1', 50, 750, 100, p, max, true);
+    drawCurve('e3_c2', 750, 750, 100, f, max, true);
+  }
+
+  function calcE4() {
+    let f = parseFloat(document.getElementById('e4_f').value) || 0;
+    let i = parseFloat(document.getElementById('e4_i').value) || 0;
+    let n = parseFloat(document.getElementById('e4_n').value) || 0;
+    
+    let p = f * Math.pow(1 + i, -n);
+    
+    document.getElementById('e4_p').innerText = formato.format(p);
+    document.getElementById('e4_t1').innerText = formato.format(p);
+    document.getElementById('e4_t2').innerText = formato.format(f);
+    document.getElementById('svg_e4_n').innerText = n + " m";
+
+    let max = Math.max(p, f, 1000);
+    drawCurve('e4_c1', 50, 750, 100, p, max, true);
+    drawCurve('e4_c2', 750, 750, 100, f, max, true);
+  }
+
+  function calcE5() {
+    let d1 = parseFloat(document.getElementById('e5_d1').value) || 0;
+    let d2 = parseFloat(document.getElementById('e5_d2').value) || 0;
+    let p1 = parseFloat(document.getElementById('e5_p1').value) || 0;
+    let i = parseFloat(document.getElementById('e5_i').value) || 0;
+    
+    let deuda_total = (d1 * Math.pow(1 + i, 6)) + (d2 * Math.pow(1 + i, 2));
+    let pago_total = p1 * Math.pow(1 + i, 6);
+    let x = deuda_total - pago_total;
+    
+    document.getElementById('e5_x').innerText = formato.format(x);
+    document.getElementById('e5_t1').innerText = formato.format(d1);
+    document.getElementById('e5_t2').innerText = formato.format(d2);
+    document.getElementById('e5_t3').innerText = formato.format(p1);
+    document.getElementById('e5_t4').innerText = formato.format(x);
+
+    let max = Math.max(d1, d2, p1, x, 1000);
+    drawCurve('e5_c1', 50, 750, 150, d1, max, false);
+    drawCurve('e5_c2', 450, 750, 150, d2, max, false);
+    drawCurve('e5_c3', 50, 750, 150, p1, max, true);
+    drawCurve('e5_c4', 750, 750, 150, x, max, true);
+  }
+
+  window.onload = function() {
+    calcE1(); calcE2(); calcE3(); calcE4(); calcE5();
+  };
+</script>
 
 </body>
 </html>
