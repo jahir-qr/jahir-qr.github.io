@@ -5,60 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fundamentos de Ingeniería Económica</title>
   <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f8fafc;
-      color: #334155;
-      margin: 0;
-      padding: 0;
-    }
-    header {
-      background-color: #0f766e;
-      color: white;
-      text-align: center;
-      padding: 40px 20px;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; color: #334155; margin: 0; padding: 0; }
+    header { background-color: #0f766e; color: white; text-align: center; padding: 40px 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
     header h1 { margin: 0; font-size: 2.2rem; }
     header p { margin-top: 10px; font-size: 1.1rem; opacity: 0.9; }
-    .container {
-      max-width: 1000px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-    .info-box {
-      background: white;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-      margin-bottom: 30px;
-      text-align: center;
-    }
+    .container { max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+    .info-box { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 30px; text-align: center; }
     .info-box h2 { color: #0f766e; margin-top: 0; }
     .integrantes { list-style: none; padding: 0; font-size: 1.1rem; line-height: 1.8; }
     .integrantes li { border-bottom: 1px solid #e2e8f0; padding: 5px 0; }
     .integrantes li:last-child { border-bottom: none; }
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-    .menu-card {
-      background: white;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 25px;
-      text-align: center;
-      text-decoration: none;
-      color: #334155;
-      transition: transform 0.2s, box-shadow 0.2s;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-    .menu-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-      border-color: #0f766e;
-    }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .menu-card { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 25px; text-align: center; text-decoration: none; color: #334155; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .menu-card:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); border-color: #0f766e; }
     .menu-card h3 { margin-top: 0; color: #0f766e; }
     .menu-card p { font-size: 0.9rem; color: #64748b; margin-bottom: 0; }
   </style>
@@ -71,7 +30,6 @@
   </header>
 
   <div class="container">
-    
     <div class="info-box">
       <h2>Universidad Agraria del Ecuador</h2>
       <p><strong>Integrantes del Grupo:</strong></p>
@@ -87,51 +45,16 @@
     <h2 style="text-align: center; color: #334155; margin-bottom: 20px;">Selecciona un tema para estudiar</h2>
 
     <div class="menu-grid">
-      
-      <!-- TEMA 1 -->
-      <a href="interes-simple.html" class="menu-card">
-        <h3>1. Interés Simple</h3>
-        <p>Conceptos, fórmulas y 12 ejercicios interactivos.</p>
-      </a>
-
-      <!-- TEMA 2 -->
-      <a href="descuento-simple.html" class="menu-card">
-        <h3>2. Descuento Simple</h3>
-        <p>Valor presente, descuento racional y comercial.</p>
-      </a>
-
-      <!-- TEMA 3 -->
-      <a href="diagramas-tiempo.html" class="menu-card">
-        <h3>3. Diagramas de Tiempo</h3>
-        <p>Representación gráfica de flujos de caja.</p>
-      </a>
-
-      <!-- TEMA 4 (Ahora es Ecuaciones de Valor) -->
-      <a href="ecuaciones-valor.html" class="menu-card">
-        <h3>4. Ecuaciones de Valor</h3>
-        <p>Comparación de flujos en fechas focales.</p>
-      </a>
-
-      <!-- TEMA 5 -->
-      <a href="interes-compuesto.html" class="menu-card">
-        <h3>5. Interés Compuesto</h3>
-        <p>Cálculo de montos, capitales y tasas equivalentes.</p>
-      </a>
-
-      <!-- TEMA 6 -->
-      <a href="anualidades.html" class="menu-card">
-        <h3>6. Anualidades</h3>
-        <p>Series uniformes, anticipadas, vencidas y diferidas.</p>
-      </a>
-
-      <!-- TEMA 7 -->
-      <a href="gradientes.html" class="menu-card">
-        <h3>7. Gradientes</h3>
-        <p>Series aritméticas y geométricas.</p>
-      </a>
-
+      <a href="interes-simple.html" class="menu-card"><h3>1. Interés Simple</h3><p>Conceptos, fórmulas y 12 ejercicios interactivos.</p></a>
+      <a href="descuento-simple.html" class="menu-card"><h3>2. Descuento Simple</h3><p>Valor presente, descuento racional y comercial.</p></a>
+      <a href="diagramas-tiempo.html" class="menu-card"><h3>3. Diagramas de Tiempo</h3><p>Representación gráfica de flujos de caja.</p></a>
+      <a href="ecuaciones-valor.html" class="menu-card"><h3>4. Ecuaciones de Valor</h3><p>Comparación de flujos en fechas focales.</p></a>
+      <a href="interes-compuesto.html" class="menu-card"><h3>5. Interés Compuesto</h3><p>Cálculo de montos y capitales.</p></a>
+      <a href="tasas-equivalentes.html" class="menu-card"><h3>6. Tasas Equivalentes, Efectiva y Nominal</h3><p>Conversión de tasas y toma de decisiones.</p></a>
+      <a href="ecuaciones-valor-equivalente.html" class="menu-card"><h3>7. Ecuaciones de Valor Equivalente</h3><p>Aplicación avanzada en fechas focales.</p></a>
+      <a href="anualidades.html" class="menu-card"><h3>8. Anualidades</h3><p>Series uniformes, anticipadas, vencidas y diferidas.</p></a>
+      <a href="gradientes.html" class="menu-card"><h3>9. Gradientes</h3><p>Series aritméticas y geométricas.</p></a>
     </div>
-
   </div>
 
 </body>
