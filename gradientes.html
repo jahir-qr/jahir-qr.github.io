@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradientes - Ingeniería Económica</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #334155; margin: 0; padding: 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .btn-volver { display: inline-block; background: #64748b; color: white; text-decoration: none; padding: 10px 15px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px; }
+    .btn-volver:hover { background: #475569; }
+    h1, h2, h3 { color: #0f766e; }
+    .teoria-box { background: #f1f5f9; padding: 20px; border-radius: 8px; margin-bottom: 30px; border-left: 4px solid #0f766e; }
+    .formula { font-family: monospace; font-size: 1.1em; text-align: center; background: white; padding: 10px; border-radius: 6px; margin: 15px 0; border: 1px solid #cbd5e1; }
+    .variables { margin-top: 10px; font-size: 0.95em; }
+    .variables li { margin-bottom: 5px; }
+    .ejercicio-container { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 25px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: #334155; font-size: 14px; }
+    .form-group input { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    .btn-calcular { background: #0f766e; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; }
+    .btn-calcular:hover { background: #115e59; }
+    .resultado-box { margin-top: 15px; padding: 12px; background: #ccfbf1; border-left: 4px solid #0f766e; border-radius: 4px; color: #134e4a; font-size: 14px; display: none; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="btn-volver">← Volver al Menú Principal</a>
+
+  <h1>9. Gradientes</h1>
+
+  <div class="teoria-box">
+    <h2>Concepto</h2>
+    <p>Un gradiente es una serie de flujos de caja (ingresos o desembolsos) periódicos que cambian siguiendo una regla definida. Pueden ser aritméticos (aumentan o disminuyen por una cantidad fija G) o geométricos (aumentan o disminuyen por un porcentaje g).</p>
+    
+    <h3>Fórmulas Generales</h3>
+    <p><strong>Gradiente Aritmético (Valor Presente):</strong><br> P = A[1 - (1+i)^-n]/i + (G/i)[(1 - (1+i)^-n)/i - n/(1+i)^n]</p>
+    <p><strong>Gradiente Geométrico (Valor Presente):</strong><br> P = A1 [1 - ((1+g)/(1+i))^n] / (i - g) <em>(si i &ne; g)</em></p>
+    
+    <h3>Explicación de variables:</h3>
+    <ul class="variables">
+      <li><strong>A:</strong> Primer pago o base de la serie.</li>
+      <li><strong>G:</strong> Variación constante (gradiente aritmético).</li>
+      <li><strong>g:</strong> Tasa de crecimiento porcentual (gradiente geométrico).</li>
+      <li><strong>i:</strong> Tasa de interés por periodo.</li>
+      <li><strong>n:</strong> Número de periodos o pagos.</li>
+    </ul>
+  </div>
+
+  <h2>Ejercicios Interactivos</h2>
+
+  <!-- EJERCICIO 1 (Basado en Ejemplo 6.1) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 1: Gradiente Aritmético Creciente (Valor Presente)</h3>
+    <p>El valor de un torno se cancela en 18 cuotas mensuales, que aumentan cada mes en $30.000, y el valor de la primera es de $220.000. Si la tasa de interés es del 3.5% mensual, hallar el valor del torno.</p>
+    <div class="form-group"><label>Primera cuota A ($):</label><input id="g1_a" type="number" value="220000" /></div>
+    <div class="form-group"><label>Gradiente G ($):</label><input id="g1_g" type="number" value="30000" /></div>
+    <div class="form-group"><label>Tasa i (ej. 0.035):</label><input id="g1_i" type="number" value="0.035" step="0.001" /></div>
+    <div class="form-group"><label>Periodos n:</label><input id="g1_n" type="number" value="18" /></div>
+    <button class="btn-calcular" onclick="calcG1()">Calcular Valor Presente</button>
+    <div class="resultado-box" id="resG1"></div>
+  </div>
+
+  <!-- EJERCICIO 2 (Basado en Ejemplo 6.2) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 2: Cálculo de una Cuota Específica</h3>
+    <p>Para el ejercicio anterior, calcular el valor de la cuota No 12.</p>
+    <div class="form-group"><label>Primera cuota A ($):</label><input id="g2_a" type="number" value="220000" /></div>
+    <div class="form-group"><label>Gradiente G ($):</label><input id="g2_g" type="number" value="30000" /></div>
+    <div class="form-group"><label>Número de cuota a calcular:</label><input id="g2_n" type="number" value="12" /></div>
+    <button class="btn-calcular" onclick="calcG2()">Calcular Cuota</button>
+    <div class="resultado-box" id="resG2"></div>
+  </div>
+
+  <!-- EJERCICIO 3 (Basado en Ejemplo 6.9) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 3: Gradiente Aritmético (Valor Futuro)</h3>
+    <p>En una institución financiera que reconoce una tasa del 15% semestral, se hacen depósitos semestrales que aumentan $20.000 durante 12 años (24 semestres). Si el primer depósito es de $300.000, calcular el valor acumulado.</p>
+    <div class="form-group"><label>Primera cuota A ($):</label><input id="g3_a" type="number" value="300000" /></div>
+    <div class="form-group"><label>Gradiente G ($):</label><input id="g3_g" type="number" value="20000" /></div>
+    <div class="form-group"><label>Tasa i (ej. 0.15):</label><input id="g3_i" type="number" value="0.15" step="0.01" /></div>
+    <div class="form-group"><label>Periodos n:</label><input id="g3_n" type="number" value="24" /></div>
+    <button class="btn-calcular" onclick="calcG3()">Calcular Valor Futuro</button>
+    <div class="resultado-box" id="resG3"></div>
+  </div>
+
+  <!-- EJERCICIO 4 (Basado en Ejemplo 6.8) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 4: Gradiente Aritmético Anticipado</h3>
+    <p>¿Cuál será el valor de un artículo que se financia en 36 cuotas mensuales anticipadas (se pagan al inicio), que crecen $40.000 cada mes, si la primera cuota es de $150.000 y se paga hoy? Tasa: 3% mensual.</p>
+    <div class="form-group"><label>Primera cuota A ($):</label><input id="g4_a" type="number" value="150000" /></div>
+    <div class="form-group"><label>Gradiente G ($):</label><input id="g4_g" type="number" value="40000" /></div>
+    <div class="form-group"><label>Tasa i (ej. 0.03):</label><input id="g4_i" type="number" value="0.03" step="0.01" /></div>
+    <div class="form-group"><label>Periodos n:</label><input id="g4_n" type="number" value="36" /></div>
+    <button class="btn-calcular" onclick="calcG4()">Calcular Valor Presente</button>
+    <div class="resultado-box" id="resG4"></div>
+  </div>
+
+  <!-- EJERCICIO 5 (Basado en Ejemplo 6.7 - Diferido) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 5: Gradiente Aritmético Diferido</h3>
+    <p>Préstamo en 12 pagos mensuales que aumentan $40.000. El primer pago es de $500.000 y se realiza 9 meses después de la negociación. Tasa: 3% mensual (durante los primeros 9 meses fue 2.5%).</p>
+    <div class="form-group"><label>Primera cuota A ($):</label><input id="g5_a" type="number" value="500000" /></div>
+    <div class="form-group"><label>Gradiente G ($):</label><input id="g5_g" type="number" value="40000" /></div>
+    <div class="form-group"><label>Tasa i (ej. 0.03):</label><input id="g5_i" type="number" value="0.03" step="0.01" /></div>
+    <div class="form-group"><label>Periodos n:</label><input id="g5_n" type="number" value="12" /></div>
+    <div class="form-group"><label>Diferimiento (meses):</label><input id="g5_dif" type="number" value="9" /></div>
+    <div class="form-group"><label>Tasa durante diferimiento (ej. 0.025):</label><input id="g5_i_dif" type="number" value="0.025" step="0.001" /></div>
+    <button class="btn-calcular" onclick="calcG5()">Calcular Préstamo</button>
+    <div class="resultado-box" id="resG5"></div>
+  </div>
+
+  <!-- EJERCICIO 6 (Basado en Teoría Geométrica) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 6: Gradiente Geométrico Creciente</h3>
+    <p>Una empresa espera ingresos anuales de $1.000 el primer año, que aumentarán un 5% cada año durante 5 años. Si la tasa de interés es del 10% anual, ¿cuál es el valor presente?</p>
+    <div class="form-group"><label>Primer pago A1 ($):</label><input id="g6_a" type="number" value="1000" /></div>
+    <div class="form-group"><label>Crecimiento g (ej. 0.05):</label><input id="g6_g" type="number" value="0.05" step="0.01" /></div>
+    <div class="form-group"><label>Tasa i (ej. 0.10):</label><input id="g6_i" type="number" value="0.10" step="0.01" /></div>
+    <div class="form-group"><label>Periodos n:</label><input id="g6_n" type="number" value="5" /></div>
+    <button class="btn-calcular" onclick="calcG6()">Calcular Valor Presente</button>
+    <div class="resultado-box" id="resG6"></div>
+  </div>
+
+</div>
+
+<script>
+  // Ejercicio 1: Gradiente Aritmético VP
+  function calcG1() {
+    let a = parseFloat(document.getElementById('g1_a').value);
+    let g = parseFloat(document.getElementById('g1_g').value);
+    let i = parseFloat(document.getElementById('g1_i').value);
+    let n = parseFloat(document.getElementById('g1_n').value);
+    
+    let factorA = (1 - Math.pow(1 + i, -n)) / i;
+    let factorG = (1 / i) * (factorA - (n / Math.pow(1 + i, n)));
+    let vp = a * factorA + g * factorG;
+    
+    document.getElementById('resG1').style.display = 'block';
+    document.getElementById('resG1').innerHTML = `<strong>Valor del torno (VP):</strong> $${vp.toFixed(2)}`;
+  }
+
+  // Ejercicio 2: Cuota específica
+  function calcG2() {
+    let a = parseFloat(document.getElementById('g2_a').value);
+    let g = parseFloat(document.getElementById('g2_g').value);
+    let n = parseFloat(document.getElementById('g2_n').value);
+    
+    let cuota = a + (n - 1) * g;
+    
+    document.getElementById('resG2').style.display = 'block';
+    document.getElementById('resG2').innerHTML = `<strong>Valor de la cuota No. ${n}:</strong> $${cuota.toFixed(2)}`;
+  }
+
+  // Ejercicio 3: Gradiente Aritmético VF
+  function calcG3() {
+    let a = parseFloat(document.getElementById('g3_a').value);
+    let g = parseFloat(document.getElementById('g3_g').value);
+    let i = parseFloat(document.getElementById('g3_i').value);
+    let n = parseFloat(document.getElementById('g3_n').value);
+    
+    let factorA = (Math.pow(1 + i, n) - 1) / i;
+    let factorG = (1 / i) * (factorA - n);
+    let vf = a * factorA + g * factorG;
+    
+    document.getElementById('resG3').style.display = 'block';
+    document.getElementById('resG3').innerHTML = `<strong>Valor acumulado (VF):</strong> $${vf.toFixed(2)}`;
+  }
+
+  // Ejercicio 4: Gradiente Anticipado
+  function calcG4() {
+    let a = parseFloat(document.getElementById('g4_a').value);
+    let g = parseFloat(document.getElementById('g4_g').value);
+    let i = parseFloat(document.getElementById('g4_i').value);
+    let n = parseFloat(document.getElementById('g4_n').value);
+    
+    // Para el anticipado, el primer pago está en el periodo 0.
+    // Hacemos el cálculo como vencido con n-1 periodos y la base A+G, luego sumamos A.
+    let a_prima = a + g;
+    let n_prima = n - 1;
+    
+    let factorA = (1 - Math.pow(1 + i, -n_prima)) / i;
+    let factorG = (1 / i) * (factorA - (n_prima / Math.pow(1 + i, n_prima)));
+    let vp = a + (a_prima * factorA) + (g * factorG);
+    
+    document.getElementById('resG4').style.display = 'block';
+    document.getElementById('resG4').innerHTML = `<strong>Valor del artículo:</strong> $${vp.toFixed(2)}`;
+  }
+
+  // Ejercicio 5: Gradiente Diferido
+  function calcG5() {
+    let a = parseFloat(document.getElementById('g5_a').value);
+    let g = parseFloat(document.getElementById('g5_g').value);
+    let i = parseFloat(document.getElementById('g5_i').value);
+    let n = parseFloat(document.getElementById('g5_n').value);
+    let dif = parseFloat(document.getElementById('g5_dif').value);
+    let i_dif = parseFloat(document.getElementById('g5_i_dif').value);
+    
+    // 1. Calculamos el VP de la serie gradiente en su cero (periodo 8)
+    let factorA = (1 - Math.pow(1 + i, -n)) / i;
+    let factorG = (1 / i) * (factorA - (n / Math.pow(1 + i, n)));
+    let vp_serie = a * factorA + g * factorG;
+    
+    // 2. Trasladamos del periodo 8 al periodo 9 a la tasa i
+    let vp_9 = vp_serie * (1 + i);
+    
+    // 3. Trasladamos del periodo 9 al periodo 0 a la tasa i_dif
+    let prestamo = vp_9 * Math.pow(1 + i_dif, -dif);
+    
+    document.getElementById('resG5').style.display = 'block';
+    document.getElementById('resG5').innerHTML = `<strong>Valor del préstamo:</strong> $${prestamo.toFixed(2)}`;
+  }
+
+  // Ejercicio 6: Gradiente Geométrico
+  function calcG6() {
+    let a = parseFloat(document.getElementById('g6_a').value);
+    let g = parseFloat(document.getElementById('g6_g').value);
+    let i = parseFloat(document.getElementById('g6_i').value);
+    let n = parseFloat(document.getElementById('g6_n').value);
+    
+    let vp = 0;
+    if (i === g) {
+      vp = (a * n) / (1 + i);
+    } else {
+      vp = a * ((1 - Math.pow((1 + g) / (1 + i), n)) / (i - g));
+    }
+    
+    document.getElementById('resG6').style.display = 'block';
+    document.getElementById('resG6').innerHTML = `<strong>Valor presente:</strong> $${vp.toFixed(2)}`;
+  }
+</script>
+
+</body>
+</html>
