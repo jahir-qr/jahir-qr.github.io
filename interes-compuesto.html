@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interés Compuesto - Ingeniería Económica</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #334155; margin: 0; padding: 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .btn-volver { display: inline-block; background: #64748b; color: white; text-decoration: none; padding: 10px 15px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px; }
+    .btn-volver:hover { background: #475569; }
+    h1, h2, h3 { color: #0f766e; }
+    .teoria-box { background: #f1f5f9; padding: 20px; border-radius: 8px; margin-bottom: 30px; border-left: 4px solid #0f766e; }
+    .formula { font-family: monospace; font-size: 1.2em; text-align: center; background: white; padding: 10px; border-radius: 6px; margin: 15px 0; border: 1px solid #cbd5e1; }
+    .variables { margin-top: 10px; font-size: 0.95em; }
+    .variables li { margin-bottom: 5px; }
+    .ejercicio-container { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 25px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-weight: bold; margin-bottom: 5px; color: #334155; font-size: 14px; }
+    .form-group input { width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
+    .btn-calcular { background: #0f766e; color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 14px; }
+    .btn-calcular:hover { background: #115e59; }
+    .resultado-box { margin-top: 15px; padding: 12px; background: #ccfbf1; border-left: 4px solid #0f766e; border-radius: 4px; color: #134e4a; font-size: 14px; display: none; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="btn-volver">← Volver al Menú Principal</a>
+
+  <h1>5. Interés Compuesto</h1>
+
+  <div class="teoria-box">
+    <h2>Concepto</h2>
+    <p>Es aquel que se adiciona al capital inicial de forma tal que los intereses sucesivos se computan sobre el nuevo monto capitalizado. "Los intereses generan más intereses".</p>
+    <h2>Fórmulas Generales</h2>
+    <div class="formula">M = C(1 + i/p)^(np)</div>
+    <div class="formula">C = M / (1 + i/p)^(np)</div>
+    <h3>Explicación de variables:</h3>
+    <ul class="variables">
+      <li><strong>M:</strong> Monto (Valor Futuro).</li>
+      <li><strong>C:</strong> Capital (Valor Presente).</li>
+      <li><strong>i:</strong> Tasa de interés anual (decimal).</li>
+      <li><strong>p:</strong> Capitalización al año (mensual=12, bimestral=6, semestral=2, semanal=52, quincenal=24).</li>
+      <li><strong>n:</strong> Tiempo en años.</li>
+      <li><strong>np:</strong> Número total de periodos.</li>
+    </ul>
+  </div>
+
+  <h2>Ejercicios Interactivos (16 Ejercicios)</h2>
+
+  <!-- EJERCICIO 1 (Ejemplo Pág 4) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 1: Monto compuesto trimestral</h3>
+    <p>Obtenga el monto que se acumula en 1 año, si un capital de $100 se invierte al 10% compuesto trimestralmente.</p>
+    <div class="form-group"><label>Capital C ($):</label><input id="ic1_c" type="number" value="100" /></div>
+    <div class="form-group"><label>Tasa anual i (ej. 0.10):</label><input id="ic1_i" type="number" value="0.10" step="0.01" /></div>
+    <div class="form-group"><label>Capitalización p (Trimestral=4):</label><input id="ic1_p" type="number" value="4" /></div>
+    <div class="form-group"><label>Tiempo en años n:</label><input id="ic1_n" type="number" value="1" /></div>
+    <button class="btn-calcular" onclick="calc1()">Calcular</button>
+    <div class="resultado-box" id="res1"></div>
+  </div>
+
+  <!-- EJERCICIO 2 (Ejemplo Pág 5) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 2: Capital para monto preestablecido</h3>
+    <p>¿Qué capital debe invertirse ahora al 12.69% anual capitalizable por bimestre para tener $40,000 en 10 meses?</p>
+    <div class="form-group"><label>Monto M ($):</label><input id="ic2_m" type="number" value="40000" /></div>
+    <div class="form-group"><label>Tasa anual i (ej. 0.1269):</label><input id="ic2_i" type="number" value="0.1269" step="0.0001" /></div>
+    <div class="form-group"><label>Capitalización p (Bimestral=6):</label><input id="ic2_p" type="number" value="6" /></div>
+    <div class="form-group"><label>Tiempo en meses:</label><input id="ic2_meses" type="number" value="10" /></div>
+    <button class="btn-calcular" onclick="calc2()">Calcular</button>
+    <div class="resultado-box" id="res2"></div>
+  </div>
+
+  <!-- EJERCICIO 3 (Ejemplo Pág 6) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 3: Monto acumulado</h3>
+    <p>Obtenga el monto que se acumula en 3 años, si un capital de $65,000 se invierte al 10% compuesto por semestre.</p>
+    <div class="form-group"><label>Capital C ($):</label><input id="ic3_c" type="number" value="65000" /></div>
+    <div class="form-group"><label>Tasa anual i (ej. 0.10):</label><input id="ic3_i" type="number" value="0.10" step="0.01" /></div>
+    <div class="form-group"><label>Capitalización p (Semestral=2):</label><input id="ic3_p" type="number" value="2" /></div>
+    <div class="form-group"><label>Tiempo en años n:</label><input id="ic3_n" type="number" value="3" /></div>
+    <button class="btn-calcular" onclick="calc3()">Calcular</button>
+    <div class="resultado-box" id="res3"></div>
+  </div>
+
+  <!-- EJERCICIO 4 (Ejemplo Pág 9) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 4: Tasas Equivalentes (Semestral)</h3>
+    <p>¿Cuál es la tasa anual capitalizable por semestre equivalente al 12.96% anual compuesto por mes?</p>
+    <div class="form-group"><label>Tasa nominal anual (ej. 0.1296):</label><input id="ic4_i" type="number" value="0.1296" step="0.0001" /></div>
+    <div class="form-group"><label>Capitalización original p1 (Mensual=12):</label><input id="ic4_p1" type="number" value="12" /></div>
+    <div class="form-group"><label>Nueva capitalización p2 (Semestral=2):</label><input id="ic4_p2" type="number" value="2" /></div>
+    <button class="btn-calcular" onclick="calc4()">Calcular</button>
+    <div class="resultado-box" id="res4"></div>
+  </div>
+
+  <!-- EJERCICIO 5 (Ejemplo Pág 10) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 5: Toma de decisiones (Tasa Efectiva)</h3>
+    <p>Opción a) 21.5% capitalizable por semestre. Opción b) 20.6% capitalizable cada semana. Calcule la tasa efectiva anual de la opción a.</p>
+    <div class="form-group"><label>Tasa nominal i (ej. 0.215):</label><input id="ic5_i" type="number" value="0.215" step="0.001" /></div>
+    <div class="form-group"><label>Capitalización p (Semestre=2):</label><input id="ic5_p" type="number" value="2" /></div>
+    <button class="btn-calcular" onclick="calc5()">Calcular Tasa Efectiva</button>
+    <div class="resultado-box" id="res5"></div>
+  </div>
+
+  <!-- EJERCICIO 6 (Tarea 5) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 6: Capital a invertir</h3>
+    <p>¿Qué capital debe invertir en una cuenta que paga el 13.6% anual capitalizable por mes, para disponer de $13,000 en 7 meses?</p>
+    <div class="form-group"><label>Monto M ($):</label><input id="ic6_m" type="number" value="13000" /></div>
+    <div class="form-group"><label>Tasa anual i (ej. 0.136):</label><input id="ic6_i" type="number" value="0.136" step="0.001" /></div>
+    <div class="form-group"><label>Capitalización p (Mensual=12):</label><input id="ic6_p" type="number" value="12" /></div>
+    <div class="form-group"><label>Tiempo en meses:</label><input id="ic6_meses" type="number" value="7" /></div>
+    <button class="btn-calcular" onclick="calc6()">Calcular</button>
+    <div class="resultado-box" id="res6"></div>
+  </div>
+
+  <!-- EJERCICIO 7 (Tarea 6) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 7: Cuenta de ahorros</h3>
+    <p>¿Cuánto se acumula en una cuenta de ahorros que reditúa el 18.6% anual capitalizable por bimestre en un plazo de 2 años, si se invierten $35,000?</p>
+    <div class="form-group"><label>Capital C ($):</label><input id="ic7_c" type="number" value="35000" /></div>
+    <div class="form-group"><label>Tasa anual i (ej. 0.186):</label><input id="ic7_i" type="number" value="0.186" step="0.001" /></div>
+    <div class="form-group"><label>Capitalización p (Bimestral=6):</label><input id="ic7_p" type="number" value="6" /></div>
+    <div class="form-group"><label>Tiempo en años n:</label><input id="ic7_n" type="number" value="2" /></div>
+    <button class="btn-calcular" onclick="calc7()">Calcular</button>
+    <div class="resultado-box" id="res7"></div>
+  </div>
+
+  <!-- EJERCICIO 8 (Tarea 7) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 8: Tiempo para duplicar capital</h3>
+    <p>¿En cuánto tiempo se duplica un capital que se invierte al 11.2% anual compuesto por semana?</p>
+    <div class="form-group"><label>Tasa anual i (ej. 0.112):</label><input id="ic8_i" type="number" value="0.112" step="0.001" /></div>
+    <div class="form-group"><label>Capitalización p (Semanal=52):</label><input id="ic8_p" type="number" value="52" /></div>
+    <button class="btn-calcular" onclick="calc8()">Calcular Tiempo</button>
+    <div class="resultado-box" id="res8"></div>
+  </div>
+
+  <!-- EJERCICIO 9 (Tarea 8) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 9: Tasa de interés para crecer 45%</h3>
+    <p>¿Con qué tasa de interés anual compuesto por quincena un capital crece 45% en dos años?</p>
+    <div class="form-group"><label>Capitalización p (Quincenal=24):</label><input id="ic9_p" type="number" value="24" /></div>
+    <div class="form-group"><label>Tiempo en años n:</label><input id="ic9_n" type="number" value="2" /></div>
+    <button class="btn-calcular" onclick="calc9()">Calcular Tasa</button>
+    <div class="resultado-box" id="res9"></div>
+  </div>
+
+  <!-- EJERCICIO 10 (Tarea 9) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 10: Valor nominal de un pagaré</h3>
+    <p>El 3 de marzo se firma un pagaré por un préstamo de $35,000 con vencimiento al 3 de junio siguiente. ¿Cuál es el valor nominal si se tienen intereses del 15.3% anual compuesto por mes?</p>
+    <div class="form-group"><label>Capital C ($):</label><input id="ic10_c" type="number" value="35000" /></div>
+    <div class="form-group"><label>Tasa anual i (ej. 0.153):</label><input id="ic10_i" type="number" value="0.153" step="0.001" /></div>
+    <div class="form-group"><label>Capitalización p (Mensual=12):</label><input id="ic10_p" type="number" value="12" /></div>
+    <div class="form-group"><label>Tiempo (Meses: Marzo a Junio=3):</label><input id="ic10_meses" type="number" value="3" /></div>
+    <button class="btn-calcular" onclick="calc10()">Calcular</button>
+    <div class="resultado-box" id="res10"></div>
+  </div>
+
+  <!-- EJERCICIO 11 (Tarea 10) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 11: Tiempo para liquidar un crédito</h3>
+    <p>¿En cuánto tiempo se liquidará un crédito de $175,000 con intereses del 24.96% compuesto por quincena y un pago al final de $230,000?</p>
+    <div class="form-group"><label>Capital C ($):</label><input id="ic11_c" type="number" value="175000" /></div>
+    <div class="form-group"><label>Monto M ($):</label><input id="ic11_m" type="number" value="230000" /></div>
+    <div class="form-group"><label>Tasa anual i (ej. 0.2496):</label><input id="ic11_i" type="number" value="0.2496" step="0.0001" /></div>
+    <div class="form-group"><label>Capitalización p (Quincenal=24):</label><input id="ic11_p" type="number" value="24" /></div>
+    <button class="btn-calcular" onclick="calc11()">Calcular Tiempo</button>
+    <div class="resultado-box" id="res11"></div>
+  </div>
+
+  <!-- EJERCICIO 12 (Tarea 11) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 12: Precio de contado</h3>
+    <p>Se compra una computadora con $5,600 de anticipo y un pago por $10,000 a los 2 meses de la compra. ¿Cuál es el precio de contado si se tienen cargos del 18.72% compuesto por mes?</p>
+    <div class="form-group"><label>Anticipo ($):</label><input id="ic12_anticipo" type="number" value="5600" /></div>
+    <div class="form-group"><label>Pago futuro ($):</label><input id="ic12_pago" type="number" value="10000" /></div>
+    <div class="form-group"><label>Tasa anual i (ej. 0.1872):</label><input id="ic12_i" type="number" value="0.1872" step="0.0001" /></div>
+    <div class="form-group"><label>Capitalización p (Mensual=12):</label><input id="ic12_p" type="number" value="12" /></div>
+    <div class="form-group"><label>Meses de diferimiento:</label><input id="ic12_meses" type="number" value="2" /></div>
+    <button class="btn-calcular" onclick="calc12()">Calcular</button>
+    <div class="resultado-box" id="res12"></div>
+  </div>
+
+  <!-- EJERCICIO 13 (Tarea 12) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 13: Tasa de interés anual</h3>
+    <p>Un televisor cuyo precio es de $4,500 se liquida con $5,200 a los cinco meses. ¿Cuál es la tasa de interés anual capitalizable por quincena?</p>
+    <div class="form-group"><label>Capital C ($):</label><input id="ic13_c" type="number" value="4500" /></div>
+    <div class="form-group"><label>Monto M ($):</label><input id="ic13_m" type="number" value="5200" /></div>
+    <div class="form-group"><label>Capitalización p (Quincenal=24):</label><input id="ic13_p" type="number" value="24" /></div>
+    <div class="form-group"><label>Tiempo en meses:</label><input id="ic13_meses" type="number" value="5" /></div>
+    <button class="btn-calcular" onclick="calc13()">Calcular Tasa</button>
+    <div class="resultado-box" id="res13"></div>
+  </div>
+
+  <!-- EJERCICIO 14 (Tarea 13) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 14: Fecha de cancelación</h3>
+    <p>¿En cuánto tiempo (días) se cancela con $21,000 un crédito de $18,750, concedido el 5 de junio con cargos del 16.72% compuesto por día?</p>
+    <div class="form-group"><label>Capital C ($):</label><input id="ic14_c" type="number" value="18750" /></div>
+    <div class="form-group"><label>Monto M ($):</label><input id="ic14_m" type="number" value="21000" /></div>
+    <div class="form-group"><label>Tasa anual i (ej. 0.1672):</label><input id="ic14_i" type="number" value="0.1672" step="0.0001" /></div>
+    <div class="form-group"><label>Capitalización p (Diaria=360):</label><input id="ic14_p" type="number" value="360" /></div>
+    <button class="btn-calcular" onclick="calc14()">Calcular Tiempo</button>
+    <div class="resultado-box" id="res14"></div>
+  </div>
+
+  <!-- EJERCICIO 15 (Tarea 14) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 15: Precio de 5 impresoras</h3>
+    <p>¿Cuál es el precio de 5 impresoras que se pagan con un anticipo del 30% y dos abonos de $7,000 y $9,000 a 2 y 3 meses? Intereses del 9.6% anual con capitalización quincenal.</p>
+    <div class="form-group"><label>Anticipo (30%):</label><input id="ic15_anticipo" type="number" value="0.30" step="0.01" /></div>
+    <div class="form-group"><label>Abono 1 ($):</label><input id="ic15_abono1" type="number" value="7000" /></div>
+    <div class="form-group"><label>Abono 2 ($):</label><input id="ic15_abono2" type="number" value="9000" /></div>
+    <div class="form-group"><label>Tasa anual i (ej. 0.096):</label><input id="ic15_i" type="number" value="0.096" step="0.001" /></div>
+    <div class="form-group"><label>Capitalización p (Quincenal=24):</label><input id="ic15_p" type="number" value="24" /></div>
+    <button class="btn-calcular" onclick="calc15()">Calcular Precio</button>
+    <div class="resultado-box" id="res15"></div>
+  </div>
+
+  <!-- EJERCICIO 16 (Tarea 15) -->
+  <div class="ejercicio-container">
+    <h3>Ejercicio 16: Refrigerador</h3>
+    <p>Se compra un refrigerador de $7,850, se paga con un anticipo del 35% y un pago adicional de $5,650. ¿Cuánto tiempo (semanas) después de la compra se hace este pago, con intereses del 18.6% capitalizable por semana?</p>
+    <div class="form-group"><label>Precio ($):</label><input id="ic16_precio" type="number" value="7850" /></div>
+    <div class="form-group"><label>Anticipo (35%):</label><input id="ic16_anticipo" type="number" value="0.35" step="0.01" /></div>
+    <div class="form-group"><label>Pago adicional ($):</label><input id="ic16_pago" type="number" value="5650" /></div>
+    <div class="form-group"><label>Tasa anual i (ej. 0.186):</label><input id="ic16_i" type="number" value="0.186" step="0.001" /></div>
+    <div class="form-group"><label>Capitalización p (Semanal=52):</label><input id="ic16_p" type="number" value="52" /></div>
+    <button class="btn-calcular" onclick="calc16()">Calcular Tiempo</button>
+    <div class="resultado-box" id="res16"></div>
+  </div>
+
+</div>
+
+<script>
+  function calc1() {
+    let c = parseFloat(document.getElementById('ic1_c').value);
+    let i = parseFloat(document.getElementById('ic1_i').value);
+    let p = parseFloat(document.getElementById('ic1_p').value);
+    let n = parseFloat(document.getElementById('ic1_n').value);
+    let m = c * Math.pow(1 + i/p, n*p);
+    document.getElementById('res1').style.display = 'block';
+    document.getElementById('res1').innerHTML = `<strong>Monto:</strong> $${m.toFixed(2)}`;
+  }
+
+  function calc2() {
+    let m = parseFloat(document.getElementById('ic2_m').value);
+    let i = parseFloat(document.getElementById('ic2_i').value);
+    let p = parseFloat(document.getElementById('ic2_p').value);
+    let meses = parseFloat(document.getElementById('ic2_meses').value);
+    let np = (meses/12) * p;
+    let c = m / Math.pow(1 + i/p, np);
+    document.getElementById('res2').style.display = 'block';
+    document.getElementById('res2').innerHTML = `<strong>Capital:</strong> $${c.toFixed(2)}`;
+  }
+
+  function calc3() {
+    let c = parseFloat(document.getElementById('ic3_c').value);
+    let i = parseFloat(document.getElementById('ic3_i').value);
+    let p = parseFloat(document.getElementById('ic3_p').value);
+    let n = parseFloat(document.getElementById('ic3_n').value);
+    let m = c * Math.pow(1 + i/p, n*p);
+    document.getElementById('res3').style.display = 'block';
+    document.getElementById('res3').innerHTML = `<strong>Monto:</strong> $${m.toFixed(2)}`;
+  }
+
+  function calc4() {
+    let i = parseFloat(document.getElementById('ic4_i').value);
+    let p1 = parseFloat(document.getElementById('ic4_p1').value);
+    let p2 = parseFloat(document.getElementById('ic4_p2').value);
+    // Equivalencia: (1 + i1/p1)^p1 = (1 + i2/p2)^p2
+    let tasa_equiv = (Math.pow(1 + i/p1, p1/p2) - 1) * p2;
+    document.getElementById('res4').style.display = 'block';
+    document.getElementById('res4').innerHTML = `<strong>Tasa equivalente anual:</strong> ${(tasa_equiv * 100).toFixed(2)}%`;
+  }
+
+  function calc5() {
+    let i = parseFloat(document.getElementById('ic5_i').value);
+    let p = parseFloat(document.getElementById('ic5_p').value);
+    let efectiva = Math.pow(1 + i/p, p) - 1;
+    document.getElementById('res5').style.display = 'block';
+    document.getElementById('res5').innerHTML = `<strong>Tasa Efectiva Anual:</strong> ${(efectiva * 100).toFixed(4)}%`;
+  }
+
+  function calc6() {
+    let m = parseFloat(document.getElementById('ic6_m').value);
+    let i = parseFloat(document.getElementById('ic6_i').value);
+    let p = parseFloat(document.getElementById('ic6_p').value);
+    let meses = parseFloat(document.getElementById('ic6_meses').value);
+    let c = m / Math.pow(1 + i/p, (meses/12)*p);
+    document.getElementById('res6').style.display = 'block';
+    document.getElementById('res6').innerHTML = `<strong>Capital:</strong> $${c.toFixed(2)}`;
+  }
+
+  function calc7() {
+    let c = parseFloat(document.getElementById('ic7_c').value);
+    let i = parseFloat(document.getElementById('ic7_i').value);
+    let p = parseFloat(document.getElementById('ic7_p').value);
+    let n = parseFloat(document.getElementById('ic7_n').value);
+    let m = c * Math.pow(1 + i/p, n*p);
+    document.getElementById('res7').style.display = 'block';
+    document.getElementById('res7').innerHTML = `<strong>Monto:</strong> $${m.toFixed(2)}`;
+  }
+
+  function calc8() {
+    let i = parseFloat(document.getElementById('ic8_i').value);
+    let p = parseFloat(document.getElementById('ic8_p').value);
+    // M = 2C -> 2 = (1 + i/p)^(np) -> log(2) = np * log(1+i/p)
+    let np = Math.log(2) / Math.log(1 + i/p);
+    let n = np / p;
+    document.getElementById('res8').style.display = 'block';
+    document.getElementById('res8').innerHTML = `<strong>Tiempo:</strong> ${n.toFixed(2)} años`;
+  }
+
+  function calc9() {
+    let p = parseFloat(document.getElementById('ic9_p').value);
+    let n = parseFloat(document.getElementById('ic9_n').value);
+    // M = 1.45C -> 1.45 = (1 + i/p)^(np) -> i = p*((1.45)^(1/np) - 1)
+    let i = p * (Math.pow(1.45, 1/(n*p)) - 1);
+    document.getElementById('res9').style.display = 'block';
+    document.getElementById('res9').innerHTML = `<strong>Tasa anual i:</strong> ${(i * 100).toFixed(2)}%`;
+  }
+
+  function calc10() {
+    let c = parseFloat(document.getElementById('ic10_c').value);
+    let i = parseFloat(document.getElementById('ic10_i').value);
+    let p = parseFloat(document.getElementById('ic10_p').value);
+    let meses = parseFloat(document.getElementById('ic10_meses').value);
+    let m = c * Math.pow(1 + i/p, (meses/12)*p);
+    document.getElementById('res10').style.display = 'block';
+    document.getElementById('res10').innerHTML = `<strong>Valor Nominal:</strong> $${m.toFixed(2)}`;
+  }
+
+  function calc11() {
+    let c = parseFloat(document.getElementById('ic11_c').value);
+    let m = parseFloat(document.getElementById('ic11_m').value);
+    let i = parseFloat(document.getElementById('ic11_i').value);
+    let p = parseFloat(document.getElementById('ic11_p').value);
+    let np = Math.log(m/c) / Math.log(1 + i/p);
+    let n = np / p;
+    document.getElementById('res11').style.display = 'block';
+    document.getElementById('res11').innerHTML = `<strong>Tiempo:</strong> ${n.toFixed(2)} años`;
+  }
+
+  function calc12() {
+    let anticipo = parseFloat(document.getElementById('ic12_anticipo').value);
+    let pago = parseFloat(document.getElementById('ic12_pago').value);
+    let i = parseFloat(document.getElementById('ic12_i').value);
+    let p = parseFloat(document.getElementById('ic12_p').value);
+    let meses = parseFloat(document.getElementById('ic12_meses').value);
+    let vp_pago = pago / Math.pow(1 + i/p, (meses/12)*p);
+    let total = anticipo + vp_pago;
+    document.getElementById('res12').style.display = 'block';
+    document.getElementById('res12').innerHTML = `<strong>Precio de contado:</strong> $${total.toFixed(2)}`;
+  }
+
+  function calc13() {
+    let c = parseFloat(document.getElementById('ic13_c').value);
+    let m = parseFloat(document.getElementById('ic13_m').value);
+    let p = parseFloat(document.getElementById('ic13_p').value);
+    let meses = parseFloat(document.getElementById('ic13_meses').value);
+    // m = c(1+i/p)^(meses/12 * p)
+    let np = (meses/12)*p;
+    let i = p * (Math.pow(m/c, 1/np) - 1);
+    document.getElementById('res13').style.display = 'block';
+    document.getElementById('res13').innerHTML = `<strong>Tasa anual:</strong> ${(i * 100).toFixed(2)}%`;
+  }
+
+  function calc14() {
+    let c = parseFloat(document.getElementById('ic14_c').value);
+    let m = parseFloat(document.getElementById('ic14_m').value);
+    let i = parseFloat(document.getElementById('ic14_i').value);
+    let p = parseFloat(document.getElementById('ic14_p').value);
+    let np = Math.log(m/c) / Math.log(1 + i/p);
+    let dias = (np / p) * 360;
+    document.getElementById('res14').style.display = 'block';
+    document.getElementById('res14').innerHTML = `<strong>Días:</strong> ${dias.toFixed(0)} días`;
+  }
+
+  function calc15() {
+    let anticipo_pct = parseFloat(document.getElementById('ic15_anticipo').value);
+    let abono1 = parseFloat(document.getElementById('ic15_abono1').value);
+    let abono2 = parseFloat(document.getElementById('ic15_abono2').value);
+    let i = parseFloat(document.getElementById('ic15_i').value);
+    let p = parseFloat(document.getElementById('ic15_p').value);
+    
+    let vp1 = abono1 / Math.pow(1 + i/p, (2/12)*p);
+    let vp2 = abono2 / Math.pow(1 + i/p, (3/12)*p);
+    
+    // Precio = Anticipo + VP_abono1 + VP_abono2
+    // Anticipo = 0.30 * Precio
+    // Precio = 0.30 Precio + VP
+    // 0.70 Precio = VP
+    // Precio = VP / 0.70
+    let precio = (vp1 + vp2) / (1 - anticipo_pct);
+    
+    document.getElementById('res15').style.display = 'block';
+    document.getElementById('res15').innerHTML = `<strong>Precio de contado:</strong> $${precio.toFixed(2)}`;
+  }
+
+  function calc16() {
+    let precio = parseFloat(document.getElementById('ic16_precio').value);
+    let anticipo_pct = parseFloat(document.getElementById('ic16_anticipo').value);
+    let pago = parseFloat(document.getElementById('ic16_pago').value);
+    let i = parseFloat(document.getElementById('ic16_i').value);
+    let p = parseFloat(document.getElementById('ic16_p').value);
+    
+    let anticipo = precio * anticipo_pct;
+    let saldo = precio - anticipo;
+    
+    // saldo * (1 + i/p)^np = pago
+    let np = Math.log(pago / saldo) / Math.log(1 + i/p);
+    let semanas = (np / p) * 52;
+    
+    document.getElementById('res16').style.display = 'block';
+    document.getElementById('res16').innerHTML = `<strong>Tiempo:</strong> ${semanas.toFixed(0)} semanas`;
+  }
+</script>
+
+</body>
+</html>
