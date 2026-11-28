@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagramas de Tiempo - Ingeniería Económica</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #334155; margin: 0; padding: 20px; }
+    .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .btn-volver { display: inline-block; background: #64748b; color: white; text-decoration: none; padding: 10px 15px; border-radius: 6px; margin-bottom: 20px; font-weight: bold; font-size: 14px; }
+    .btn-volver:hover { background: #475569; }
+    h1, h2, h3 { color: #0f766e; }
+    .teoria-box { background: #f1f5f9; padding: 20px; border-radius: 8px; margin-bottom: 30px; border-left: 4px solid #0f766e; }
+    
+    /* Estilos para el Diagrama de Tiempo Visual */
+    .diagrama-container { background: white; border: 1px solid #cbd5e1; border-radius: 12px; padding: 40px 20px; margin: 20px 0; text-align: center; overflow-x: auto; }
+    .linea-tiempo { position: relative; height: 4px; background-color: #0f766e; width: 80%; margin: 50px auto; display: flex; justify-content: space-between; align-items: center; }
+    .punto { position: relative; width: 16px; height: 16px; background-color: #0f766e; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 0 2px #0f766e; }
+    .etiqueta-tiempo { position: absolute; top: -30px; left: 50%; transform: translateX(-50%); font-weight: bold; color: #334155; font-size: 14px; }
+    .flecha-flujo { position: absolute; width: 2px; height: 60px; background-color: #ef4444; left: 50%; transform: translateX(-50%); }
+    .flecha-arriba { bottom: 10px; }
+    .flecha-abajo { top: 10px; }
+    .flecha-flujo::after { content: ''; position: absolute; left: -5px; border-left: 6px solid transparent; border-right: 6px solid transparent; }
+    .flecha-arriba::after { bottom: 0; border-bottom: 8px solid #ef4444; }
+    .flecha-abajo::after { top: 0; border-top: 8px solid #ef4444; }
+    .monto-texto { position: absolute; font-size: 13px; font-weight: bold; color: #ef4444; width: 100px; left: 50%; transform: translateX(-50%); }
+    .monto-arriba { bottom: 75px; text-align: center; }
+    .monto-abajo { top: 75px; text-align: center; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index.html" class="btn-volver">← Volver al Menú Principal</a>
+
+  <h1>4. Diagramas de Tiempo</h1>
+
+  <div class="teoria-box">
+    <h2>Concepto</h2>
+    <p>Un diagrama de tiempo (o diagrama económico) es una herramienta gráfica que ubica en una línea recta las fechas, cantidades y plazos de una operación financiera. Su objetivo es facilitar la visualización de los flujos de caja (ingresos y egresos) para poder trasladarlos a una <strong>fecha focal</strong> común.</p>
+    
+    <h3>Reglas para construirlo:</h3>
+    <ul>
+      <li>Se anota el tiempo en la línea horizontal (inicio, meses, años).</li>
+      <li><strong>Flechas hacia arriba:</strong> Representan ingresos, depósitos o entradas de dinero.</li>
+      <li><strong>Flechas hacia abajo:</strong> Representan egresos, retiros, pagos o salidas de dinero.</li>
+      <li><strong>Fecha focal:</strong> Es el punto de la línea donde se van a comparar (sumar o restar) todos los valores. Puede ser hoy (periodo 0) o cualquier fecha futura.</li>
+    </ul>
+  </div>
+
+  <h2>Ejemplo Visual</h2>
+  <p>Imagina un préstamo donde recibes $1,000 hoy (periodo 0) y pagas $600 en el mes 1 y $600 en el mes 2.</p>
+
+  <div class="diagrama-container">
+    <div class="linea-tiempo">
+      <!-- Punto 0 -->
+      <div class="punto">
+        <div class="etiqueta-tiempo">0</div>
+        <div class="flecha-flujo flecha-arriba"></div>
+        <div class="monto-texto monto-arriba">$1,000</div>
+      </div>
+      <!-- Punto 1 -->
+      <div class="punto">
+        <div class="etiqueta-tiempo">1</div>
+        <div class="flecha-flujo flecha-abajo"></div>
+        <div class="monto-texto monto-abajo">$600</div>
+      </div>
+      <!-- Punto 2 -->
+      <div class="punto">
+        <div class="etiqueta-tiempo">2</div>
+        <div class="flecha-flujo flecha-abajo"></div>
+        <div class="monto-texto monto-abajo">$600</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="teoria-box">
+    <h2>Fórmulas aplicadas en los diagramas</h2>
+    <p>Para mover el dinero en el tiempo dentro de un diagrama, usamos las fórmulas de interés simple (o compuesto):</p>
+    <div class="formula" style="font-family: monospace; font-size: 1.2em; text-align: center; background: white; padding: 10px; border-radius: 6px; margin: 15px 0; border: 1px solid #cbd5e1;">
+      M = C(1 + i × n) | C = M / (1 + i × n)
+    </div>
+    <ul class="variables">
+      <li><strong>M:</strong> Monto futuro (se ubica a la derecha del diagrama).</li>
+      <li><strong>C:</strong> Capital o valor presente (se ubica a la izquierda).</li>
+      <li><strong>i:</strong> Tasa de interés.</li>
+      <li><strong>n:</strong> Tiempo entre las dos fechas.</li>
+    </ul>
+  </div>
+
+</div>
+
+</body>
+</html>
